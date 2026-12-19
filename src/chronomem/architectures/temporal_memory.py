@@ -19,6 +19,7 @@ from typing import Any
 from uuid import uuid4
 
 from chronomem.architectures.base import SYSTEM_PROMPT, MemoryArchitecture
+from chronomem.classifier.gate import TemporalGate
 from chronomem.config import Settings
 from chronomem.llm.base import LLMProvider
 from chronomem.schemas import (
@@ -148,6 +149,12 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         top_k: int = 5,
         collection_name: str = "chronomem_temporal_memory",
         owns_temporal_store: bool = False,
+        temporal_gate: TemporalGate | None = None,
+        gate_threshold: float = 0.5,
+        enable_conflict_detection: bool = True,
+        enable_temporary_tag: bool = True,
+        enable_validity_check: bool = True,
+        enable_raw_fallback: bool = True,
     ) -> None:
         super().__init__(llm, settings)
         self.top_k = top_k
@@ -155,6 +162,12 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         self._temporal_store = temporal_store
         self._vector_store = vector_store
         self._owns_temporal_store = owns_temporal_store
+        self._temporal_gate = temporal_gate
+        self._gate_threshold = gate_threshold
+        self.enable_conflict_detection = enable_conflict_detection
+        self.enable_temporary_tag = enable_temporary_tag
+        self.enable_validity_check = enable_validity_check
+        self.enable_raw_fallback = enable_raw_fallback
         self._turns: list[ConversationTurn] = []
 
         # Per-case telemetry (accounted in prediction totals for honest A/B/C/D comparison)
@@ -164,6 +177,7 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         self._ingestion_latency_ms = 0.0
         self._extraction_parse_failures = 0
         self._extracted_facts_count = 0
+        self._skipped_extraction_turns = 0
 
     def _sql(self) -> SQLiteTemporalStore:
         if self._temporal_store is None:
@@ -188,6 +202,7 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         self._ingestion_latency_ms = 0.0
         self._extraction_parse_failures = 0
         self._extracted_facts_count = 0
+        self._skipped_extraction_turns = 0
         self._sql().clear()
         self._vec().reset_collection()
 
@@ -266,7 +281,7 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         )
         new_norm = _normalize_value(fact.value)
 
-        if fact.is_temporary:
+        if fact.is_temporary and self.enable_temporary_tag:
             # Temporary states (e.g. visiting Bengaluru) never overwrite permanent active facts.
             fact.status = "temporary"
             store.upsert_fact(fact)
@@ -296,8 +311,12 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
 
         differing = [p for p in existing if _normalize_value(p.value) != new_norm]
         if differing:
-            if is_explicit_update or _has_update_cue(fact.raw_text):
-                # Clear supersession: close out old active/conflicted values.
+            if (
+                not self.enable_conflict_detection
+                or is_explicit_update
+                or _has_update_cue(fact.raw_text)
+            ):
+                # Clear supersession (or conflict detection ablated): close out old values.
                 for prev in differing:
                     store.mark_status(prev.fact_id, "superseded", valid_until=fact.observed_at)
                 fact.status = "active"
@@ -326,6 +345,22 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         vec_metas: list[dict[str, Any]] = []
 
         for turn in ordered:
+            if self._temporal_gate is not None and not self._temporal_gate.needs_temporal(
+                turn.content, threshold=self._gate_threshold
+            ):
+                self._skipped_extraction_turns += 1
+                vec_ids.append(turn.turn_id)
+                vec_texts.append(turn.content)
+                vec_metas.append(
+                    {
+                        "turn_id": turn.turn_id,
+                        "timestamp": turn.timestamp.isoformat(),
+                        "role": turn.role,
+                        "status": "gated_raw",
+                    }
+                )
+                continue
+
             extracted = self._extract_facts_from_turn(turn)
             if not extracted:
                 # Always index raw turn into vector store as fallback.
@@ -420,12 +455,17 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         superseded = [f for f in relevant_facts if f.status == "superseded"]
         cancelled = [f for f in relevant_facts if f.status == "cancelled"]
 
-        detected_conflict = len(conflicted) > 0
-        needs_recheck = detected_conflict or (
-            not historical
-            and len(active) == 0
-            and len(cancelled) == 0
-            and not raw_fallback_turns
+        detected_conflict = len(conflicted) > 0 if self.enable_validity_check else False
+        needs_recheck = (
+            detected_conflict
+            or (
+                not historical
+                and len(active) == 0
+                and len(cancelled) == 0
+                and not raw_fallback_turns
+            )
+            if self.enable_validity_check
+            else False
         )
         validity_state = "uncertain" if needs_recheck else "yes"
 
@@ -465,8 +505,9 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
                 )
 
         # Raw-turn fallback: protect against extraction misses masked by unrelated distractors.
-        if (not keyword_matched_facts and raw_fallback_turns) or (
-            not any(sections) and (raw_fallback_turns or vec_hits)
+        if self.enable_raw_fallback and (
+            (not keyword_matched_facts and raw_fallback_turns)
+            or (not any(sections) and (raw_fallback_turns or vec_hits))
         ):
             fallback_lines = [
                 f"- [{t.timestamp.isoformat()}] {t.role.upper()}: {t.content}"
@@ -527,6 +568,7 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
                 "is_historical_query": historical,
                 "extracted_facts_count": self._extracted_facts_count,
                 "extraction_parse_failures": self._extraction_parse_failures,
+                "skipped_extraction_turns": self._skipped_extraction_turns,
                 "ingestion_tokens": self._ingestion_total_tokens,
                 "query_tokens": resp.total_tokens,
                 "ingestion_latency_ms": round(self._ingestion_latency_ms, 2),

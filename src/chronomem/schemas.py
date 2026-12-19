@@ -102,6 +102,11 @@ class EvalResultRecord(BaseModel):
     output_tokens: int
     total_tokens: int
     latency_ms: float
+    ingestion_tokens: int = 0
+    query_tokens: int = 0
+    ingestion_latency_ms: float = 0.0
+    query_latency_ms: float = 0.0
+    skipped_extraction_turns: int = 0
     cost_usd: float
     judge_used: bool = False
     judge_parse_failed: bool = False

@@ -59,6 +59,8 @@ data/*.db-shm
 data/*.db-wal
 data/chroma/
 data/chroma*/
+models/*.joblib
+models/gate_distilbert/
 *.sqlite
 *.sqlite3
 <db_path>

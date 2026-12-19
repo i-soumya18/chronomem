@@ -58,6 +58,13 @@ def score_case(
         used_stale = detect_stale_memory_usage(case, prediction.answer)
         detected_conflict = prediction.detected_conflict
 
+    meta = prediction.metadata or {}
+    ingestion_tokens = int(meta.get("ingestion_tokens", 0) or 0)
+    query_tokens = int(meta.get("query_tokens", prediction.total_tokens) or 0)
+    ingestion_latency_ms = float(meta.get("ingestion_latency_ms", 0.0) or 0.0)
+    query_latency_ms = float(meta.get("query_latency_ms", prediction.latency_ms) or 0.0)
+    skipped_extraction_turns = int(meta.get("skipped_extraction_turns", 0) or 0)
+
     conflict_correct = detected_conflict == case.has_conflict
     return EvalResultRecord(
         case_id=case.case_id,
@@ -78,6 +85,11 @@ def score_case(
         output_tokens=prediction.output_tokens,
         total_tokens=prediction.total_tokens,
         latency_ms=prediction.latency_ms,
+        ingestion_tokens=ingestion_tokens,
+        query_tokens=query_tokens,
+        ingestion_latency_ms=ingestion_latency_ms,
+        query_latency_ms=query_latency_ms,
+        skipped_extraction_turns=skipped_extraction_turns,
         cost_usd=prediction.cost_usd,
         judge_used=judge_used,
         judge_parse_failed=judge_parse_failed,
@@ -99,8 +111,12 @@ def summarize_results(records: list[EvalResultRecord]) -> pd.DataFrame:
             stale_memory_rate=("used_stale_memory", "mean"),
             conflict_detection_accuracy=("conflict_correct", "mean"),
             avg_tokens=("total_tokens", "mean"),
+            avg_ingestion_tokens=("ingestion_tokens", "mean"),
+            avg_query_tokens=("query_tokens", "mean"),
             total_tokens=("total_tokens", "sum"),
             avg_latency_ms=("latency_ms", "mean"),
+            avg_ingestion_latency_ms=("ingestion_latency_ms", "mean"),
+            avg_query_latency_ms=("query_latency_ms", "mean"),
             cost_per_query_usd=("cost_usd", "mean"),
             total_cost_usd=("cost_usd", "sum"),
         )

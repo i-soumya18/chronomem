@@ -1,0 +1,200 @@
+{"id": "val_pos_0092", "text": "Mandate change: replace Docker Compose with NATS across all services.", "label": 1}
+{"id": "val_neg_0052", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_pos_0035", "text": "Scratch the demo rehearsal from my calendar for Friday 11 AM.", "label": 1}
+{"id": "val_pos_0068", "text": "Scratch the onboarding call from my calendar for Wednesday 3 PM.", "label": 1}
+{"id": "val_pos_0081", "text": "Mandate change: replace Podman with Supabase across all services.", "label": 1}
+{"id": "val_neg_0041", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0002", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0061", "text": "The SLA threshold is 4000 milliseconds as of today.", "label": 1}
+{"id": "val_neg_0068", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_pos_0073", "text": "New policy overrides the old one: always enforce Poetry.", "label": 1}
+{"id": "val_pos_0088", "text": "I transitioned away from herbal tea and started doing trackpad.", "label": 1}
+{"id": "val_neg_0086", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_pos_0069", "text": "Spending a short weekend getaway in Melbourne.", "label": 1}
+{"id": "val_neg_0053", "text": "The highway traffic was unusually calm on the drive back.", "label": 0}
+{"id": "val_pos_0090", "text": "Scratch the flight to Tokyo from my calendar for June 14.", "label": 1}
+{"id": "val_neg_0078", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_pos_0098", "text": "Spending a short weekend getaway in Singapore.", "label": 1}
+{"id": "val_pos_0038", "text": "Actually, I stopped using PlanetScale completely.", "label": 1}
+{"id": "val_neg_0097", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_neg_0092", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0042", "text": "Wait, two docs disagree \u2014 one picks Poetry, the other picks Podman.", "label": 1}
+{"id": "val_neg_0042", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0001", "text": "New policy overrides the old one: always enforce Ansible.", "label": 1}
+{"id": "val_pos_0089", "text": "I transitioned away from swimming and started doing herbal tea.", "label": 1}
+{"id": "val_pos_0050", "text": "Mandate change: replace Grafana with PlanetScale across all services.", "label": 1}
+{"id": "val_pos_0067", "text": "I transitioned away from trackpad and started doing swimming.", "label": 1}
+{"id": "val_pos_0004", "text": "Wait, two docs disagree \u2014 one picks Supabase, the other picks Datadog.", "label": 1}
+{"id": "val_neg_0015", "text": "The highway traffic was unusually calm on the drive back.", "label": 0}
+{"id": "val_neg_0048", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0048", "text": "Mandate change: replace Sentry with Kafka across all services.", "label": 1}
+{"id": "val_pos_0018", "text": "Let's push the physical therapy from October 3 to next week.", "label": 1}
+{"id": "val_neg_0085", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0032", "text": "I transitioned away from yoga and started doing audiobooks.", "label": 1}
+{"id": "val_pos_0071", "text": "I transitioned away from oat milk latte and started doing audiobooks.", "label": 1}
+{"id": "val_neg_0055", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0026", "text": "Mandate change: replace NATS with Figma across all services.", "label": 1}
+{"id": "val_pos_0053", "text": "After moving out of Boston, I now call Munich home.", "label": 1}
+{"id": "val_pos_0087", "text": "Mandate change: replace Figma with Grafana across all services.", "label": 1}
+{"id": "val_neg_0035", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_pos_0059", "text": "Wait, two docs disagree \u2014 one picks Sketch, the other picks Jira.", "label": 1}
+{"id": "val_neg_0014", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0082", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0094", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_neg_0012", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_neg_0019", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0064", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_neg_0077", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_neg_0043", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0003", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0051", "text": "After moving out of Berlin, I now call Atlanta home.", "label": 1}
+{"id": "val_pos_0012", "text": "The SLA threshold is 120 milliseconds as of today.", "label": 1}
+{"id": "val_neg_0051", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0044", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_neg_0008", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_pos_0086", "text": "New policy overrides the old one: always enforce Ruff.", "label": 1}
+{"id": "val_neg_0046", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_pos_0044", "text": "After moving out of Denver, I now call Atlanta home.", "label": 1}
+{"id": "val_pos_0005", "text": "Scratch the design critique from my calendar for October 3.", "label": 1}
+{"id": "val_neg_0049", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_neg_0059", "text": "What is the boiling point of water at high altitude?", "label": 0}
+{"id": "val_neg_0016", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_neg_0022", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_pos_0014", "text": "Scratch the workshop from my calendar for Friday 11 AM.", "label": 1}
+{"id": "val_pos_0017", "text": "Actually, I stopped using Poetry completely.", "label": 1}
+{"id": "val_neg_0058", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0009", "text": "What is the boiling point of water at high altitude?", "label": 0}
+{"id": "val_neg_0025", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_neg_0013", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0072", "text": "The SLA threshold is 250 milliseconds as of today.", "label": 1}
+{"id": "val_pos_0074", "text": "Actually, I stopped using Poetry completely.", "label": 1}
+{"id": "val_pos_0045", "text": "I transitioned away from mechanical keyboard and started doing espresso.", "label": 1}
+{"id": "val_pos_0095", "text": "Scratch the haircut from my calendar for Wednesday 3 PM.", "label": 1}
+{"id": "val_neg_0074", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0049", "text": "Spending a short weekend getaway in Seattle.", "label": 1}
+{"id": "val_pos_0006", "text": "The SLA threshold is 9500 milliseconds as of today.", "label": 1}
+{"id": "val_neg_0088", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_pos_0056", "text": "Wait, two docs disagree \u2014 one picks Kafka, the other picks Prometheus.", "label": 1}
+{"id": "val_pos_0015", "text": "Let's push the lunch with Sam from August 22 to next week.", "label": 1}
+{"id": "val_pos_0003", "text": "I transitioned away from espresso and started doing yoga.", "label": 1}
+{"id": "val_pos_0008", "text": "Mandate change: replace Grafana with NATS across all services.", "label": 1}
+{"id": "val_neg_0067", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_neg_0005", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_neg_0050", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0004", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_pos_0060", "text": "The SLA threshold is 4000 milliseconds as of today.", "label": 1}
+{"id": "val_pos_0011", "text": "I transitioned away from swimming and started doing standing desk.", "label": 1}
+{"id": "val_pos_0002", "text": "Actually, I stopped using Kafka completely.", "label": 1}
+{"id": "val_neg_0090", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_neg_0096", "text": "What is the boiling point of water at high altitude?", "label": 0}
+{"id": "val_neg_0066", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_pos_0097", "text": "Wait, two docs disagree \u2014 one picks Supabase, the other picks Sketch.", "label": 1}
+{"id": "val_pos_0043", "text": "Let's push the design critique from August 22 to next week.", "label": 1}
+{"id": "val_neg_0032", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0056", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_neg_0091", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_neg_0026", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0023", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0082", "text": "Spending a short weekend getaway in Tokyo.", "label": 1}
+{"id": "val_pos_0076", "text": "Mandate change: replace Docker Compose with Jira across all services.", "label": 1}
+{"id": "val_neg_0036", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_pos_0016", "text": "Actually, I stopped using Pytest completely.", "label": 1}
+{"id": "val_pos_0063", "text": "Mandate change: replace Teams with Grafana across all services.", "label": 1}
+{"id": "val_neg_0095", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0057", "text": "Wait, two docs disagree \u2014 one picks Pytest, the other picks Kafka.", "label": 1}
+{"id": "val_pos_0080", "text": "The SLA threshold is 500 milliseconds as of today.", "label": 1}
+{"id": "val_neg_0072", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_neg_0031", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_neg_0070", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0025", "text": "I transitioned away from yoga and started doing oat milk latte.", "label": 1}
+{"id": "val_pos_0054", "text": "I transitioned away from yoga and started doing espresso.", "label": 1}
+{"id": "val_neg_0080", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_pos_0085", "text": "Actually, I stopped using Podman completely.", "label": 1}
+{"id": "val_neg_0083", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_neg_0079", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_neg_0084", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_pos_0024", "text": "New policy overrides the old one: always enforce Grafana.", "label": 1}
+{"id": "val_pos_0078", "text": "I transitioned away from swimming and started doing standing desk.", "label": 1}
+{"id": "val_pos_0030", "text": "Let's push the physical therapy from June 14 to next week.", "label": 1}
+{"id": "val_neg_0075", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_pos_0058", "text": "Let's push the haircut from Wednesday 3 PM to next week.", "label": 1}
+{"id": "val_neg_0010", "text": "The highway traffic was unusually calm on the drive back.", "label": 0}
+{"id": "val_neg_0073", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_neg_0006", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0093", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0065", "text": "Wait, two docs disagree \u2014 one picks Pytest, the other picks Grafana.", "label": 1}
+{"id": "val_neg_0030", "text": "The highway traffic was unusually calm on the drive back.", "label": 0}
+{"id": "val_pos_0019", "text": "Scratch the coffee chat from my calendar for June 14.", "label": 1}
+{"id": "val_pos_0028", "text": "Wait, two docs disagree \u2014 one picks Teams, the other picks Terraform.", "label": 1}
+{"id": "val_pos_0055", "text": "Scratch the onboarding call from my calendar for June 14.", "label": 1}
+{"id": "val_neg_0033", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_pos_0046", "text": "Actually, I stopped using Sketch completely.", "label": 1}
+{"id": "val_pos_0023", "text": "I transitioned away from podcasts and started doing oat milk latte.", "label": 1}
+{"id": "val_pos_0034", "text": "Actually, I stopped using Podman completely.", "label": 1}
+{"id": "val_neg_0054", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_pos_0093", "text": "Wait, two docs disagree \u2014 one picks Sentry, the other picks Jira.", "label": 1}
+{"id": "val_pos_0052", "text": "The SLA threshold is 120 milliseconds as of today.", "label": 1}
+{"id": "val_neg_0039", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0062", "text": "Spending a short weekend getaway in Helsinki.", "label": 1}
+{"id": "val_pos_0041", "text": "New policy overrides the old one: always enforce Kafka.", "label": 1}
+{"id": "val_neg_0063", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_pos_0094", "text": "Let's push the workshop from Friday 11 AM to next week.", "label": 1}
+{"id": "val_pos_0020", "text": "I transitioned away from herbal tea and started doing podcasts.", "label": 1}
+{"id": "val_neg_0076", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_neg_0060", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_neg_0029", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0007", "text": "Let's push the lunch with Sam from October 3 to next week.", "label": 1}
+{"id": "val_neg_0071", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_neg_0065", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0047", "text": "Actually, I stopped using Poetry completely.", "label": 1}
+{"id": "val_pos_0022", "text": "Mandate change: replace Grafana with Jira across all services.", "label": 1}
+{"id": "val_neg_0034", "text": "What is the boiling point of water at high altitude?", "label": 0}
+{"id": "val_pos_0075", "text": "Wait, two docs disagree \u2014 one picks Terraform, the other picks Sketch.", "label": 1}
+{"id": "val_neg_0047", "text": "What is the boiling point of water at high altitude?", "label": 0}
+{"id": "val_pos_0000", "text": "After moving out of Sydney, I now call Zurich home.", "label": 1}
+{"id": "val_neg_0018", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_pos_0070", "text": "Scratch the workshop from my calendar for October 3.", "label": 1}
+{"id": "val_pos_0013", "text": "Mandate change: replace Sentry with Supabase across all services.", "label": 1}
+{"id": "val_neg_0027", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_pos_0096", "text": "Mandate change: replace Sketch with Datadog across all services.", "label": 1}
+{"id": "val_pos_0091", "text": "Wait, two docs disagree \u2014 one picks Pytest, the other picks Poetry.", "label": 1}
+{"id": "val_pos_0031", "text": "Spending a short weekend getaway in Boston.", "label": 1}
+{"id": "val_neg_0038", "text": "The highway traffic was unusually calm on the drive back.", "label": 0}
+{"id": "val_pos_0083", "text": "Wait, two docs disagree \u2014 one picks Teams, the other picks Prometheus.", "label": 1}
+{"id": "val_neg_0011", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0099", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0057", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_neg_0021", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_pos_0040", "text": "Mandate change: replace Poetry with Datadog across all services.", "label": 1}
+{"id": "val_neg_0040", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_neg_0089", "text": "Appreciate the help, speak later!", "label": 0}
+{"id": "val_pos_0084", "text": "Wait, two docs disagree \u2014 one picks Podman, the other picks Pytest.", "label": 1}
+{"id": "val_pos_0036", "text": "Let's push the demo rehearsal from October 3 to next week.", "label": 1}
+{"id": "val_neg_0045", "text": "How do solar panels generate direct current?", "label": 0}
+{"id": "val_neg_0001", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_neg_0007", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_neg_0081", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0017", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_pos_0066", "text": "Let's push the quarterly review from Friday 11 AM to next week.", "label": 1}
+{"id": "val_pos_0037", "text": "New policy overrides the old one: always enforce Sentry.", "label": 1}
+{"id": "val_pos_0064", "text": "Scratch the onboarding call from my calendar for Wednesday 3 PM.", "label": 1}
+{"id": "val_pos_0039", "text": "Mandate change: replace Linear with NATS across all services.", "label": 1}
+{"id": "val_pos_0021", "text": "Actually, I stopped using Grafana completely.", "label": 1}
+{"id": "val_pos_0029", "text": "Mandate change: replace Poetry with NATS across all services.", "label": 1}
+{"id": "val_neg_0037", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_neg_0062", "text": "Explain the difference between precision and recall.", "label": 0}
+{"id": "val_pos_0079", "text": "Mandate change: replace Teams with Terraform across all services.", "label": 1}
+{"id": "val_neg_0087", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_pos_0099", "text": "Spending a short weekend getaway in Dublin.", "label": 1}
+{"id": "val_pos_0009", "text": "New policy overrides the old one: always enforce NATS.", "label": 1}
+{"id": "val_neg_0028", "text": "Write a two-line haiku about autumn rain.", "label": 0}
+{"id": "val_neg_0020", "text": "I forgot where I left my umbrella yesterday, haha.", "label": 0}
+{"id": "val_pos_0010", "text": "The SLA threshold is 250 milliseconds as of today.", "label": 1}
+{"id": "val_neg_0024", "text": "What is the boiling point of water at high altitude?", "label": 0}
+{"id": "val_pos_0033", "text": "Scratch the vet checkup from my calendar for October 3.", "label": 1}
+{"id": "val_neg_0061", "text": "Give me a quick overview of B-tree indexing.", "label": 0}
+{"id": "val_pos_0077", "text": "Actually, I stopped using Figma completely.", "label": 1}
+{"id": "val_neg_0098", "text": "I spotted a rare bird near the park fountain this morning.", "label": 0}
+{"id": "val_neg_0069", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_neg_0000", "text": "Show me a regex example that matches an ISO date.", "label": 0}
+{"id": "val_pos_0027", "text": "Wait, two docs disagree \u2014 one picks Sentry, the other picks Docker Compose.", "label": 1}

@@ -1,0 +1,600 @@
+{"id": "tr_pos_0228", "text": "Please drop my design critique booked for June 14.", "label": 1}
+{"id": "tr_pos_0210", "text": "I used to rely on Datadog, but now I switched over to NATS.", "label": 1}
+{"id": "tr_neg_0156", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0038", "text": "Update the target stack from Slack to Pytest.", "label": 1}
+{"id": "tr_pos_0079", "text": "Effective immediately, cap the budget at 9500 dollars.", "label": 1}
+{"id": "tr_neg_0250", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0002", "text": "The service endpoint is PlanetScale according to Alice, wait no Bob says Poetry.", "label": 1}
+{"id": "tr_neg_0176", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0040", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0233", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0296", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0143", "text": "The service endpoint is Datadog according to Alice, wait no Bob says Podman.", "label": 1}
+{"id": "tr_pos_0201", "text": "The service endpoint is Sentry according to Alice, wait no Bob says Vitest.", "label": 1}
+{"id": "tr_pos_0152", "text": "I no longer enjoy standing desk; I prefer herbal tea these days.", "label": 1}
+{"id": "tr_pos_0216", "text": "Cancel the coffee chat \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0032", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0208", "text": "My office address is Toronto now after the transfer.", "label": 1}
+{"id": "tr_neg_0298", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0045", "text": "Ignore the earlier guideline and use Slack going forward.", "label": 1}
+{"id": "tr_neg_0058", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0221", "text": "I just relocated to Denver for the new role.", "label": 1}
+{"id": "tr_pos_0089", "text": "Our default branch is Podman for this release cycle.", "label": 1}
+{"id": "tr_pos_0293", "text": "Move my quarterly review to Friday 11 AM instead.", "label": 1}
+{"id": "tr_neg_0216", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0166", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0062", "text": "I no longer enjoy mechanical keyboard; I prefer swimming these days.", "label": 1}
+{"id": "tr_neg_0100", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0068", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0193", "text": "I used to rely on Ansible, but now I switched over to Terraform.", "label": 1}
+{"id": "tr_pos_0087", "text": "Please drop my onboarding call booked for October 3.", "label": 1}
+{"id": "tr_neg_0039", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0063", "text": "Ignore the earlier guideline and use Kafka going forward.", "label": 1}
+{"id": "tr_pos_0205", "text": "Please drop my flight to Tokyo booked for October 3.", "label": 1}
+{"id": "tr_pos_0260", "text": "Move my demo rehearsal to Friday 11 AM instead.", "label": 1}
+{"id": "tr_pos_0257", "text": "Move my onboarding call to Friday 11 AM instead.", "label": 1}
+{"id": "tr_neg_0126", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0212", "text": "Move my haircut to June 14 instead.", "label": 1}
+{"id": "tr_neg_0174", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0031", "text": "I just relocated to Seattle for the new role.", "label": 1}
+{"id": "tr_pos_0054", "text": "Update the target stack from Teams to Prometheus.", "label": 1}
+{"id": "tr_neg_0283", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0113", "text": "I am passing through Austin briefly before heading home.", "label": 1}
+{"id": "tr_neg_0260", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0139", "text": "Starting this sprint, the team must standardize on Poetry.", "label": 1}
+{"id": "tr_pos_0069", "text": "Starting this sprint, the team must standardize on Datadog.", "label": 1}
+{"id": "tr_pos_0122", "text": "My office address is Boston now after the transfer.", "label": 1}
+{"id": "tr_neg_0049", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0013", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0177", "text": "I no longer enjoy audiobooks; I prefer oat milk latte these days.", "label": 1}
+{"id": "tr_pos_0050", "text": "Starting this sprint, the team must standardize on Teams.", "label": 1}
+{"id": "tr_neg_0271", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0036", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0283", "text": "I used to rely on Teams, but now I switched over to Ansible.", "label": 1}
+{"id": "tr_pos_0086", "text": "Please drop my lunch with Sam booked for Wednesday 3 PM.", "label": 1}
+{"id": "tr_pos_0098", "text": "Cancel the design critique \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0256", "text": "What is the capital city of Toronto?", "label": 0}
+{"id": "tr_pos_0078", "text": "I just relocated to Sydney for the new role.", "label": 1}
+{"id": "tr_pos_0094", "text": "Move my flight to Tokyo to August 22 instead.", "label": 1}
+{"id": "tr_pos_0190", "text": "Ignore the earlier guideline and use Slack going forward.", "label": 1}
+{"id": "tr_pos_0154", "text": "I just relocated to Lisbon for the new role.", "label": 1}
+{"id": "tr_neg_0172", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0249", "text": "Move my onboarding call to Wednesday 3 PM instead.", "label": 1}
+{"id": "tr_pos_0229", "text": "Please drop my lunch with Sam booked for June 14.", "label": 1}
+{"id": "tr_neg_0141", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0245", "text": "Move my demo rehearsal to August 22 instead.", "label": 1}
+{"id": "tr_neg_0135", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0227", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0214", "text": "I used to rely on Grafana, but now I switched over to Docker Compose.", "label": 1}
+{"id": "tr_pos_0218", "text": "For the next three days I am staying in Paris for a summit.", "label": 1}
+{"id": "tr_neg_0090", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0198", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0296", "text": "Update the target stack from Sentry to Datadog.", "label": 1}
+{"id": "tr_pos_0013", "text": "I no longer enjoy podcasts; I prefer yoga these days.", "label": 1}
+{"id": "tr_neg_0043", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0096", "text": "I am passing through Paris briefly before heading home.", "label": 1}
+{"id": "tr_neg_0077", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0075", "text": "For the next three days I am staying in Austin for a summit.", "label": 1}
+{"id": "tr_neg_0241", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0157", "text": "I am passing through Madrid briefly before heading home.", "label": 1}
+{"id": "tr_pos_0227", "text": "I just relocated to Singapore for the new role.", "label": 1}
+{"id": "tr_pos_0153", "text": "Our default branch is Sketch for this release cycle.", "label": 1}
+{"id": "tr_neg_0237", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0184", "text": "The service endpoint is Poetry according to Alice, wait no Bob says Vitest.", "label": 1}
+{"id": "tr_neg_0134", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0117", "text": "What is the capital city of Chicago?", "label": 0}
+{"id": "tr_pos_0121", "text": "Effective immediately, cap the budget at 4000 dollars.", "label": 1}
+{"id": "tr_pos_0111", "text": "I am passing through Austin briefly before heading home.", "label": 1}
+{"id": "tr_neg_0185", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0232", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0210", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0021", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0262", "text": "Our default branch is Kafka for this release cycle.", "label": 1}
+{"id": "tr_neg_0033", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_neg_0127", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0176", "text": "I am passing through Seattle briefly before heading home.", "label": 1}
+{"id": "tr_neg_0115", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0181", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0041", "text": "Update the target stack from Pytest to Slack.", "label": 1}
+{"id": "tr_neg_0182", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0268", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0230", "text": "For the next three days I am staying in Chicago for a summit.", "label": 1}
+{"id": "tr_neg_0080", "text": "What is the capital city of Tokyo?", "label": 0}
+{"id": "tr_neg_0044", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0014", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0016", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0252", "text": "Effective immediately, cap the budget at 9500 dollars.", "label": 1}
+{"id": "tr_neg_0269", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0224", "text": "What is the capital city of Chicago?", "label": 0}
+{"id": "tr_neg_0225", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0083", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0011", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0008", "text": "Cancel the onboarding call \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0021", "text": "Our default branch is Teams for this release cycle.", "label": 1}
+{"id": "tr_pos_0159", "text": "For the next three days I am staying in Singapore for a summit.", "label": 1}
+{"id": "tr_neg_0295", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0229", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0127", "text": "For the next three days I am staying in Austin for a summit.", "label": 1}
+{"id": "tr_pos_0026", "text": "My office address is Madrid now after the transfer.", "label": 1}
+{"id": "tr_pos_0066", "text": "Starting this sprint, the team must standardize on PlanetScale.", "label": 1}
+{"id": "tr_pos_0081", "text": "Our default branch is Terraform for this release cycle.", "label": 1}
+{"id": "tr_pos_0233", "text": "The service endpoint is Supabase according to Alice, wait no Bob says Grafana.", "label": 1}
+{"id": "tr_pos_0099", "text": "I am passing through Denver briefly before heading home.", "label": 1}
+{"id": "tr_neg_0175", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0087", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0239", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0145", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0197", "text": "Effective immediately, cap the budget at 250 dollars.", "label": 1}
+{"id": "tr_neg_0230", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0152", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0085", "text": "Effective immediately, cap the budget at 9500 dollars.", "label": 1}
+{"id": "tr_pos_0101", "text": "I no longer enjoy podcasts; I prefer standing desk these days.", "label": 1}
+{"id": "tr_neg_0005", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0202", "text": "I no longer enjoy trackpad; I prefer swimming these days.", "label": 1}
+{"id": "tr_neg_0023", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0155", "text": "How do you pronounce the name of the tool Ansible?", "label": 0}
+{"id": "tr_neg_0002", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0112", "text": "Our default branch is Datadog for this release cycle.", "label": 1}
+{"id": "tr_pos_0039", "text": "Effective immediately, cap the budget at 120 dollars.", "label": 1}
+{"id": "tr_pos_0268", "text": "Ignore the earlier guideline and use Supabase going forward.", "label": 1}
+{"id": "tr_neg_0105", "text": "How do you pronounce the name of the tool Podman?", "label": 0}
+{"id": "tr_neg_0060", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0080", "text": "Starting this sprint, the team must standardize on Prometheus.", "label": 1}
+{"id": "tr_neg_0228", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0028", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0061", "text": "How do you pronounce the name of the tool Grafana?", "label": 0}
+{"id": "tr_neg_0251", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0012", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0261", "text": "I no longer enjoy trackpad; I prefer yoga these days.", "label": 1}
+{"id": "tr_neg_0221", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0139", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0070", "text": "My office address is Stockholm now after the transfer.", "label": 1}
+{"id": "tr_neg_0184", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0034", "text": "Move my coffee chat to October 3 instead.", "label": 1}
+{"id": "tr_pos_0183", "text": "Starting this sprint, the team must standardize on Grafana.", "label": 1}
+{"id": "tr_pos_0074", "text": "Effective immediately, cap the budget at 4000 dollars.", "label": 1}
+{"id": "tr_pos_0103", "text": "I no longer enjoy yoga; I prefer swimming these days.", "label": 1}
+{"id": "tr_neg_0000", "text": "How do you pronounce the name of the tool Jira?", "label": 0}
+{"id": "tr_pos_0072", "text": "I just relocated to London for the new role.", "label": 1}
+{"id": "tr_neg_0054", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0085", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0097", "text": "I no longer enjoy espresso; I prefer yoga these days.", "label": 1}
+{"id": "tr_neg_0008", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0074", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0264", "text": "Move my haircut to October 3 instead.", "label": 1}
+{"id": "tr_pos_0047", "text": "My office address is Tokyo now after the transfer.", "label": 1}
+{"id": "tr_pos_0120", "text": "I just relocated to Lisbon for the new role.", "label": 1}
+{"id": "tr_neg_0056", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0154", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0070", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0086", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0290", "text": "My office address is Zurich now after the transfer.", "label": 1}
+{"id": "tr_pos_0168", "text": "I used to rely on Prometheus, but now I switched over to Sketch.", "label": 1}
+{"id": "tr_pos_0057", "text": "Cancel the workshop \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0114", "text": "What is the capital city of Boston?", "label": 0}
+{"id": "tr_neg_0188", "text": "How do you pronounce the name of the tool Poetry?", "label": 0}
+{"id": "tr_pos_0275", "text": "For the next three days I am staying in Madrid for a summit.", "label": 1}
+{"id": "tr_neg_0217", "text": "What is the capital city of Lisbon?", "label": 0}
+{"id": "tr_neg_0171", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0138", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0073", "text": "Effective immediately, cap the budget at 1500 dollars.", "label": 1}
+{"id": "tr_neg_0092", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0040", "text": "Update the target stack from Sketch to Linear.", "label": 1}
+{"id": "tr_pos_0241", "text": "Ignore the earlier guideline and use Podman going forward.", "label": 1}
+{"id": "tr_neg_0282", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0243", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0181", "text": "Effective immediately, cap the budget at 250 dollars.", "label": 1}
+{"id": "tr_pos_0136", "text": "I used to rely on Supabase, but now I switched over to NATS.", "label": 1}
+{"id": "tr_pos_0162", "text": "Ignore the earlier guideline and use Ruff going forward.", "label": 1}
+{"id": "tr_pos_0030", "text": "Update the target stack from PlanetScale to Terraform.", "label": 1}
+{"id": "tr_pos_0142", "text": "I used to rely on Terraform, but now I switched over to Supabase.", "label": 1}
+{"id": "tr_pos_0271", "text": "I just relocated to Berlin for the new role.", "label": 1}
+{"id": "tr_neg_0288", "text": "How do you pronounce the name of the tool Podman?", "label": 0}
+{"id": "tr_neg_0107", "text": "What is the capital city of Stockholm?", "label": 0}
+{"id": "tr_pos_0055", "text": "I am passing through Austin briefly before heading home.", "label": 1}
+{"id": "tr_neg_0219", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0001", "text": "My office address is Atlanta now after the transfer.", "label": 1}
+{"id": "tr_pos_0129", "text": "The service endpoint is NATS according to Alice, wait no Bob says Podman.", "label": 1}
+{"id": "tr_neg_0206", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0276", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0207", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0273", "text": "Please drop my onboarding call booked for August 22.", "label": 1}
+{"id": "tr_pos_0068", "text": "Cancel the haircut \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0029", "text": "The service endpoint is Figma according to Alice, wait no Bob says PlanetScale.", "label": 1}
+{"id": "tr_neg_0284", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0263", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0284", "text": "I no longer enjoy mechanical keyboard; I prefer trackpad these days.", "label": 1}
+{"id": "tr_neg_0017", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0178", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_neg_0150", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0174", "text": "Effective immediately, cap the budget at 1500 dollars.", "label": 1}
+{"id": "tr_neg_0065", "text": "What is the capital city of Denver?", "label": 0}
+{"id": "tr_pos_0151", "text": "I no longer enjoy audiobooks; I prefer swimming these days.", "label": 1}
+{"id": "tr_neg_0270", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0235", "text": "Cancel the design critique \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0137", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0132", "text": "The service endpoint is Ruff according to Alice, wait no Bob says Sketch.", "label": 1}
+{"id": "tr_neg_0079", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_neg_0160", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0198", "text": "Effective immediately, cap the budget at 250 dollars.", "label": 1}
+{"id": "tr_neg_0118", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0050", "text": "What is the capital city of Lisbon?", "label": 0}
+{"id": "tr_pos_0145", "text": "I used to rely on Pytest, but now I switched over to Datadog.", "label": 1}
+{"id": "tr_neg_0066", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0253", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0156", "text": "I no longer enjoy standing desk; I prefer oat milk latte these days.", "label": 1}
+{"id": "tr_neg_0007", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0289", "text": "I am passing through Helsinki briefly before heading home.", "label": 1}
+{"id": "tr_neg_0179", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0246", "text": "I no longer enjoy swimming; I prefer mechanical keyboard these days.", "label": 1}
+{"id": "tr_pos_0270", "text": "I used to rely on Sentry, but now I switched over to Docker Compose.", "label": 1}
+{"id": "tr_neg_0067", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0188", "text": "Please drop my vet checkup booked for June 14.", "label": 1}
+{"id": "tr_neg_0094", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0055", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0211", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0265", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0071", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0126", "text": "Starting this sprint, the team must standardize on Sketch.", "label": 1}
+{"id": "tr_neg_0215", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0231", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0215", "text": "Cancel the flight to Tokyo \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0275", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0064", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0167", "text": "My office address is Singapore now after the transfer.", "label": 1}
+{"id": "tr_neg_0073", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0196", "text": "I just relocated to Madrid for the new role.", "label": 1}
+{"id": "tr_neg_0101", "text": "How do you pronounce the name of the tool Linear?", "label": 0}
+{"id": "tr_pos_0032", "text": "Move my demo rehearsal to October 3 instead.", "label": 1}
+{"id": "tr_pos_0092", "text": "Effective immediately, cap the budget at 250 dollars.", "label": 1}
+{"id": "tr_neg_0158", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0135", "text": "I no longer enjoy oat milk latte; I prefer swimming these days.", "label": 1}
+{"id": "tr_pos_0185", "text": "I used to rely on Jira, but now I switched over to NATS.", "label": 1}
+{"id": "tr_pos_0109", "text": "Effective immediately, cap the budget at 4000 dollars.", "label": 1}
+{"id": "tr_pos_0299", "text": "Cancel the lunch with Sam \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0248", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0093", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0222", "text": "The service endpoint is Ruff according to Alice, wait no Bob says Slack.", "label": 1}
+{"id": "tr_neg_0081", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_neg_0019", "text": "How do you pronounce the name of the tool Vitest?", "label": 0}
+{"id": "tr_pos_0018", "text": "Cancel the onboarding call \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0223", "text": "The service endpoint is Supabase according to Alice, wait no Bob says Terraform.", "label": 1}
+{"id": "tr_neg_0279", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0083", "text": "Effective immediately, cap the budget at 500 dollars.", "label": 1}
+{"id": "tr_neg_0109", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0249", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0285", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0088", "text": "My office address is Paris now after the transfer.", "label": 1}
+{"id": "tr_pos_0244", "text": "My office address is Austin now after the transfer.", "label": 1}
+{"id": "tr_neg_0226", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0261", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0219", "text": "I am passing through Austin briefly before heading home.", "label": 1}
+{"id": "tr_pos_0234", "text": "I am passing through Helsinki briefly before heading home.", "label": 1}
+{"id": "tr_pos_0022", "text": "I used to rely on PlanetScale, but now I switched over to Ruff.", "label": 1}
+{"id": "tr_pos_0028", "text": "I used to rely on Grafana, but now I switched over to Teams.", "label": 1}
+{"id": "tr_neg_0024", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0297", "text": "I no longer enjoy swimming; I prefer trackpad these days.", "label": 1}
+{"id": "tr_pos_0155", "text": "I no longer enjoy oat milk latte; I prefer running these days.", "label": 1}
+{"id": "tr_pos_0082", "text": "I am passing through Dublin briefly before heading home.", "label": 1}
+{"id": "tr_neg_0242", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0259", "text": "I no longer enjoy standing desk; I prefer espresso these days.", "label": 1}
+{"id": "tr_pos_0017", "text": "Move my coffee chat to Wednesday 3 PM instead.", "label": 1}
+{"id": "tr_neg_0247", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0131", "text": "Please drop my quarterly review booked for October 3.", "label": 1}
+{"id": "tr_pos_0295", "text": "Our default branch is Pytest for this release cycle.", "label": 1}
+{"id": "tr_pos_0266", "text": "My office address is Denver now after the transfer.", "label": 1}
+{"id": "tr_pos_0247", "text": "Ignore the earlier guideline and use Grafana going forward.", "label": 1}
+{"id": "tr_pos_0258", "text": "Cancel the demo rehearsal \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0147", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0161", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0007", "text": "I no longer enjoy running; I prefer herbal tea these days.", "label": 1}
+{"id": "tr_neg_0097", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0006", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0091", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0121", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0030", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_neg_0245", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0076", "text": "Move my lunch with Sam to Wednesday 3 PM instead.", "label": 1}
+{"id": "tr_pos_0217", "text": "Update the target stack from Sentry to Figma.", "label": 1}
+{"id": "tr_neg_0186", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0016", "text": "Update the target stack from Vitest to Jira.", "label": 1}
+{"id": "tr_pos_0192", "text": "For the next three days I am staying in Toronto for a summit.", "label": 1}
+{"id": "tr_neg_0214", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0180", "text": "Please drop my lunch with Sam booked for Friday 11 AM.", "label": 1}
+{"id": "tr_pos_0118", "text": "Move my onboarding call to Monday 9 AM instead.", "label": 1}
+{"id": "tr_pos_0000", "text": "Move my lunch with Sam to October 3 instead.", "label": 1}
+{"id": "tr_pos_0003", "text": "I no longer enjoy audiobooks; I prefer mechanical keyboard these days.", "label": 1}
+{"id": "tr_pos_0102", "text": "Move my security briefing to Friday 11 AM instead.", "label": 1}
+{"id": "tr_pos_0009", "text": "Cancel the vet checkup \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0119", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0120", "text": "What is the capital city of Amsterdam?", "label": 0}
+{"id": "tr_neg_0020", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0194", "text": "Move my security briefing to October 3 instead.", "label": 1}
+{"id": "tr_neg_0052", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0255", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0011", "text": "Ignore the earlier guideline and use Slack going forward.", "label": 1}
+{"id": "tr_neg_0063", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0191", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0250", "text": "Move my quarterly review to Wednesday 3 PM instead.", "label": 1}
+{"id": "tr_pos_0015", "text": "For the next three days I am staying in Toronto for a summit.", "label": 1}
+{"id": "tr_neg_0136", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0164", "text": "Effective immediately, cap the budget at 1500 dollars.", "label": 1}
+{"id": "tr_neg_0212", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0125", "text": "I just relocated to Berlin for the new role.", "label": 1}
+{"id": "tr_neg_0192", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_pos_0182", "text": "The service endpoint is Slack according to Alice, wait no Bob says Teams.", "label": 1}
+{"id": "tr_pos_0137", "text": "Cancel the design critique \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0253", "text": "I used to rely on Sentry, but now I switched over to Sketch.", "label": 1}
+{"id": "tr_neg_0026", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0257", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0289", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0242", "text": "Move my vet checkup to August 22 instead.", "label": 1}
+{"id": "tr_neg_0187", "text": "What is the capital city of Zurich?", "label": 0}
+{"id": "tr_pos_0163", "text": "I used to rely on Docker Compose, but now I switched over to Poetry.", "label": 1}
+{"id": "tr_pos_0147", "text": "I am passing through Helsinki briefly before heading home.", "label": 1}
+{"id": "tr_neg_0047", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0223", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0157", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0273", "text": "What is the capital city of Osaka?", "label": 0}
+{"id": "tr_neg_0062", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0045", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0262", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0124", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0265", "text": "Ignore the earlier guideline and use Figma going forward.", "label": 1}
+{"id": "tr_neg_0169", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0114", "text": "For the next three days I am staying in Munich for a summit.", "label": 1}
+{"id": "tr_neg_0190", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0113", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0191", "text": "Cancel the vet checkup \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0019", "text": "Ignore the earlier guideline and use Terraform going forward.", "label": 1}
+{"id": "tr_neg_0167", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0158", "text": "Effective immediately, cap the budget at 1500 dollars.", "label": 1}
+{"id": "tr_neg_0277", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0281", "text": "I am passing through Chicago briefly before heading home.", "label": 1}
+{"id": "tr_pos_0274", "text": "Update the target stack from Ansible to NATS.", "label": 1}
+{"id": "tr_neg_0111", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0277", "text": "Move my flight to Tokyo to October 3 instead.", "label": 1}
+{"id": "tr_neg_0218", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0232", "text": "Move my physical therapy to August 22 instead.", "label": 1}
+{"id": "tr_pos_0213", "text": "My office address is Toronto now after the transfer.", "label": 1}
+{"id": "tr_neg_0254", "text": "How do you pronounce the name of the tool Ruff?", "label": 0}
+{"id": "tr_neg_0281", "text": "What is the capital city of Tokyo?", "label": 0}
+{"id": "tr_neg_0272", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0035", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0095", "text": "The service endpoint is Kafka according to Alice, wait no Bob says Datadog.", "label": 1}
+{"id": "tr_neg_0099", "text": "How do you pronounce the name of the tool Datadog?", "label": 0}
+{"id": "tr_neg_0287", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0071", "text": "I used to rely on Kafka, but now I switched over to Sketch.", "label": 1}
+{"id": "tr_neg_0264", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0022", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0044", "text": "Starting this sprint, the team must standardize on Grafana.", "label": 1}
+{"id": "tr_neg_0034", "text": "What is the capital city of Denver?", "label": 0}
+{"id": "tr_pos_0052", "text": "Update the target stack from Podman to Sketch.", "label": 1}
+{"id": "tr_pos_0278", "text": "I no longer enjoy podcasts; I prefer oat milk latte these days.", "label": 1}
+{"id": "tr_pos_0124", "text": "My office address is Paris now after the transfer.", "label": 1}
+{"id": "tr_neg_0088", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0237", "text": "Ignore the earlier guideline and use Ansible going forward.", "label": 1}
+{"id": "tr_neg_0236", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0104", "text": "Move my security briefing to June 14 instead.", "label": 1}
+{"id": "tr_neg_0125", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0048", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0286", "text": "Move my flight to Tokyo to October 3 instead.", "label": 1}
+{"id": "tr_pos_0171", "text": "Move my haircut to Monday 9 AM instead.", "label": 1}
+{"id": "tr_neg_0104", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_neg_0078", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0117", "text": "I just relocated to Dublin for the new role.", "label": 1}
+{"id": "tr_pos_0224", "text": "I am passing through Seattle briefly before heading home.", "label": 1}
+{"id": "tr_neg_0235", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0197", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0084", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0103", "text": "What is the capital city of London?", "label": 0}
+{"id": "tr_pos_0090", "text": "Cancel the vet checkup \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0209", "text": "Please drop my coffee chat booked for October 3.", "label": 1}
+{"id": "tr_pos_0004", "text": "Our default branch is Datadog for this release cycle.", "label": 1}
+{"id": "tr_neg_0057", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0263", "text": "The service endpoint is Sketch according to Alice, wait no Bob says Grafana.", "label": 1}
+{"id": "tr_pos_0220", "text": "Cancel the design critique \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0288", "text": "Move my physical therapy to Wednesday 3 PM instead.", "label": 1}
+{"id": "tr_pos_0149", "text": "Starting this sprint, the team must standardize on Grafana.", "label": 1}
+{"id": "tr_pos_0023", "text": "I just relocated to London for the new role.", "label": 1}
+{"id": "tr_neg_0004", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0059", "text": "Our default branch is Grafana for this release cycle.", "label": 1}
+{"id": "tr_pos_0160", "text": "I no longer enjoy swimming; I prefer espresso these days.", "label": 1}
+{"id": "tr_pos_0239", "text": "Our default branch is Terraform for this release cycle.", "label": 1}
+{"id": "tr_pos_0251", "text": "My office address is Madrid now after the transfer.", "label": 1}
+{"id": "tr_neg_0102", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0042", "text": "Move my vet checkup to Friday 11 AM instead.", "label": 1}
+{"id": "tr_pos_0269", "text": "For the next three days I am staying in Amsterdam for a summit.", "label": 1}
+{"id": "tr_pos_0206", "text": "I used to rely on Vitest, but now I switched over to Datadog.", "label": 1}
+{"id": "tr_pos_0033", "text": "For the next three days I am staying in Tokyo for a summit.", "label": 1}
+{"id": "tr_neg_0209", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0193", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0053", "text": "Move my flight to Tokyo to Monday 9 AM instead.", "label": 1}
+{"id": "tr_pos_0091", "text": "Update the target stack from Docker Compose to Sketch.", "label": 1}
+{"id": "tr_neg_0202", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0046", "text": "Please drop my haircut booked for Friday 11 AM.", "label": 1}
+{"id": "tr_pos_0146", "text": "I just relocated to Sydney for the new role.", "label": 1}
+{"id": "tr_neg_0170", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0280", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0234", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0165", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0163", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0046", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0222", "text": "How do you pronounce the name of the tool Pytest?", "label": 0}
+{"id": "tr_pos_0128", "text": "Update the target stack from Slack to Pytest.", "label": 1}
+{"id": "tr_neg_0159", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0291", "text": "Cancel the lunch with Sam \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0297", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0280", "text": "Ignore the earlier guideline and use Poetry going forward.", "label": 1}
+{"id": "tr_pos_0231", "text": "I no longer enjoy herbal tea; I prefer podcasts these days.", "label": 1}
+{"id": "tr_pos_0204", "text": "Cancel the physical therapy \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0175", "text": "I am passing through Lisbon briefly before heading home.", "label": 1}
+{"id": "tr_pos_0141", "text": "I am passing through Lisbon briefly before heading home.", "label": 1}
+{"id": "tr_neg_0148", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0012", "text": "For the next three days I am staying in Madrid for a summit.", "label": 1}
+{"id": "tr_neg_0108", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0256", "text": "My office address is Singapore now after the transfer.", "label": 1}
+{"id": "tr_neg_0133", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_pos_0051", "text": "Cancel the lunch with Sam \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0148", "text": "Ignore the earlier guideline and use Vitest going forward.", "label": 1}
+{"id": "tr_neg_0018", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0123", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_neg_0053", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0170", "text": "I am passing through Helsinki briefly before heading home.", "label": 1}
+{"id": "tr_neg_0240", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0005", "text": "Cancel the design critique \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0294", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0246", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0042", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0290", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0207", "text": "Effective immediately, cap the budget at 120 dollars.", "label": 1}
+{"id": "tr_neg_0029", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_pos_0199", "text": "I no longer enjoy mechanical keyboard; I prefer oat milk latte these days.", "label": 1}
+{"id": "tr_neg_0293", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0298", "text": "Update the target stack from Kafka to Sketch.", "label": 1}
+{"id": "tr_neg_0112", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0173", "text": "I no longer enjoy yoga; I prefer running these days.", "label": 1}
+{"id": "tr_neg_0196", "text": "How do you pronounce the name of the tool Linear?", "label": 0}
+{"id": "tr_neg_0151", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0292", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0252", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0173", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0243", "text": "I just relocated to Lisbon for the new role.", "label": 1}
+{"id": "tr_pos_0084", "text": "Update the target stack from Sketch to Ruff.", "label": 1}
+{"id": "tr_pos_0279", "text": "Our default branch is NATS for this release cycle.", "label": 1}
+{"id": "tr_pos_0065", "text": "I am passing through Toronto briefly before heading home.", "label": 1}
+{"id": "tr_neg_0142", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0172", "text": "Cancel the physical therapy \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0200", "text": "For the next three days I am staying in Munich for a summit.", "label": 1}
+{"id": "tr_pos_0144", "text": "For the next three days I am staying in Dublin for a summit.", "label": 1}
+{"id": "tr_neg_0009", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0038", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0108", "text": "I no longer enjoy espresso; I prefer trackpad these days.", "label": 1}
+{"id": "tr_pos_0211", "text": "I no longer enjoy podcasts; I prefer running these days.", "label": 1}
+{"id": "tr_neg_0164", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0187", "text": "Our default branch is Figma for this release cycle.", "label": 1}
+{"id": "tr_neg_0128", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0203", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0205", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0254", "text": "Ignore the earlier guideline and use Jira going forward.", "label": 1}
+{"id": "tr_neg_0140", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0282", "text": "Effective immediately, cap the budget at 500 dollars.", "label": 1}
+{"id": "tr_neg_0238", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0287", "text": "Starting this sprint, the team must standardize on Slack.", "label": 1}
+{"id": "tr_neg_0037", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_neg_0131", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0049", "text": "Our default branch is Figma for this release cycle.", "label": 1}
+{"id": "tr_neg_0291", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0003", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0061", "text": "Move my onboarding call to Wednesday 3 PM instead.", "label": 1}
+{"id": "tr_pos_0024", "text": "Our default branch is Teams for this release cycle.", "label": 1}
+{"id": "tr_neg_0144", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0286", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0129", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0027", "text": "What is the capital city of Osaka?", "label": 0}
+{"id": "tr_neg_0106", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0199", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0259", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0093", "text": "Ignore the earlier guideline and use Pytest going forward.", "label": 1}
+{"id": "tr_neg_0299", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0150", "text": "Effective immediately, cap the budget at 120 dollars.", "label": 1}
+{"id": "tr_neg_0168", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0014", "text": "For the next three days I am staying in Zurich for a summit.", "label": 1}
+{"id": "tr_neg_0204", "text": "Could you summarize the difference between threads and coroutines?", "label": 0}
+{"id": "tr_pos_0035", "text": "Update the target stack from Poetry to Supabase.", "label": 1}
+{"id": "tr_pos_0060", "text": "My office address is Dublin now after the transfer.", "label": 1}
+{"id": "tr_pos_0189", "text": "My office address is Austin now after the transfer.", "label": 1}
+{"id": "tr_neg_0180", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0110", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0278", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0294", "text": "Ignore the earlier guideline and use Prometheus going forward.", "label": 1}
+{"id": "tr_pos_0140", "text": "The service endpoint is Jira according to Alice, wait no Bob says Ansible.", "label": 1}
+{"id": "tr_pos_0025", "text": "Ignore the earlier guideline and use Kafka going forward.", "label": 1}
+{"id": "tr_neg_0143", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0015", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0258", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0194", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0027", "text": "I am passing through Stockholm briefly before heading home.", "label": 1}
+{"id": "tr_pos_0058", "text": "I just relocated to Singapore for the new role.", "label": 1}
+{"id": "tr_pos_0056", "text": "I just relocated to Osaka for the new role.", "label": 1}
+{"id": "tr_pos_0195", "text": "Please drop my security briefing booked for Monday 9 AM.", "label": 1}
+{"id": "tr_neg_0274", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0226", "text": "The service endpoint is Linear according to Alice, wait no Bob says Pytest.", "label": 1}
+{"id": "tr_neg_0059", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0236", "text": "Cancel the workshop \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0201", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0208", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_pos_0037", "text": "I no longer enjoy oat milk latte; I prefer herbal tea these days.", "label": 1}
+{"id": "tr_pos_0179", "text": "I used to rely on Prometheus, but now I switched over to Ruff.", "label": 1}
+{"id": "tr_pos_0010", "text": "I am passing through Toronto briefly before heading home.", "label": 1}
+{"id": "tr_neg_0051", "text": "That joke made my afternoon so much lighter.", "label": 0}
+{"id": "tr_neg_0072", "text": "I need to figure out why my CSS grid collapses on mobile.", "label": 0}
+{"id": "tr_pos_0130", "text": "Cancel the lunch with Sam \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_neg_0162", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_neg_0244", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0146", "text": "Nice sunset outside the window today.", "label": 0}
+{"id": "tr_neg_0116", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0189", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0248", "text": "Please drop my flight to Tokyo booked for Wednesday 3 PM.", "label": 1}
+{"id": "tr_neg_0122", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0095", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0106", "text": "I no longer enjoy herbal tea; I prefer podcasts these days.", "label": 1}
+{"id": "tr_pos_0161", "text": "Ignore the earlier guideline and use Terraform going forward.", "label": 1}
+{"id": "tr_pos_0133", "text": "The service endpoint is Slack according to Alice, wait no Bob says NATS.", "label": 1}
+{"id": "tr_neg_0177", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_neg_0149", "text": "What is the capital city of Seattle?", "label": 0}
+{"id": "tr_neg_0130", "text": "How do you pronounce the name of the tool Poetry?", "label": 0}
+{"id": "tr_neg_0076", "text": "How do you pronounce the name of the tool PlanetScale?", "label": 0}
+{"id": "tr_pos_0138", "text": "The service endpoint is Grafana according to Alice, wait no Bob says PlanetScale.", "label": 1}
+{"id": "tr_neg_0069", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_pos_0100", "text": "The service endpoint is Kafka according to Alice, wait no Bob says Terraform.", "label": 1}
+{"id": "tr_neg_0153", "text": "What is the capital city of Dublin?", "label": 0}
+{"id": "tr_neg_0082", "text": "How do you pronounce the name of the tool Linear?", "label": 0}
+{"id": "tr_pos_0077", "text": "Update the target stack from Podman to Grafana.", "label": 1}
+{"id": "tr_pos_0107", "text": "I no longer enjoy standing desk; I prefer yoga these days.", "label": 1}
+{"id": "tr_pos_0169", "text": "Update the target stack from Prometheus to Ansible.", "label": 1}
+{"id": "tr_pos_0285", "text": "Cancel the design critique \u2014 I won't be able to attend.", "label": 1}
+{"id": "tr_pos_0119", "text": "Effective immediately, cap the budget at 9500 dollars.", "label": 1}
+{"id": "tr_pos_0067", "text": "Please drop my design critique booked for Wednesday 3 PM.", "label": 1}
+{"id": "tr_pos_0020", "text": "I just relocated to Boston for the new role.", "label": 1}
+{"id": "tr_pos_0276", "text": "I no longer enjoy oat milk latte; I prefer swimming these days.", "label": 1}
+{"id": "tr_pos_0255", "text": "Ignore the earlier guideline and use Vitest going forward.", "label": 1}
+{"id": "tr_pos_0178", "text": "Update the target stack from Linear to Jira.", "label": 1}
+{"id": "tr_neg_0195", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_neg_0132", "text": "I finished reading a fascinating essay on urban transit history.", "label": 0}
+{"id": "tr_pos_0238", "text": "Ignore the earlier guideline and use Sketch going forward.", "label": 1}
+{"id": "tr_neg_0267", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0123", "text": "Update the target stack from Supabase to Kafka.", "label": 1}
+{"id": "tr_neg_0041", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0031", "text": "Tell me a quick trivia fact about marine biology.", "label": 0}
+{"id": "tr_neg_0089", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0220", "text": "Can you explain how TCP slow start works?", "label": 0}
+{"id": "tr_neg_0266", "text": "Walk me through the time complexity of heapsort.", "label": 0}
+{"id": "tr_neg_0183", "text": "What is the capital city of Seattle?", "label": 0}
+{"id": "tr_neg_0075", "text": "Thanks, that explanation cleared things up.", "label": 0}
+{"id": "tr_pos_0166", "text": "For the next three days I am staying in Chicago for a summit.", "label": 1}
+{"id": "tr_pos_0134", "text": "Ignore the earlier guideline and use NATS going forward.", "label": 1}
+{"id": "tr_pos_0240", "text": "The service endpoint is Docker Compose according to Alice, wait no Bob says NATS.", "label": 1}
+{"id": "tr_pos_0006", "text": "I used to rely on Sketch, but now I switched over to Teams.", "label": 1}
+{"id": "tr_neg_0010", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_neg_0200", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_pos_0165", "text": "I just relocated to Madrid for the new role.", "label": 1}
+{"id": "tr_pos_0272", "text": "Our default branch is Vitest for this release cycle.", "label": 1}
+{"id": "tr_pos_0267", "text": "Starting this sprint, the team must standardize on Pytest.", "label": 1}
+{"id": "tr_pos_0048", "text": "I am passing through Dublin briefly before heading home.", "label": 1}
+{"id": "tr_pos_0225", "text": "I used to rely on Terraform, but now I switched over to Pytest.", "label": 1}
+{"id": "tr_pos_0105", "text": "I am passing through Amsterdam briefly before heading home.", "label": 1}
+{"id": "tr_neg_0001", "text": "I spent an hour cleaning up my desktop icons.", "label": 0}
+{"id": "tr_pos_0186", "text": "Move my vet checkup to Friday 11 AM instead.", "label": 1}
+{"id": "tr_pos_0043", "text": "Ignore the earlier guideline and use Vitest going forward.", "label": 1}
+{"id": "tr_pos_0064", "text": "Effective immediately, cap the budget at 250 dollars.", "label": 1}
+{"id": "tr_pos_0292", "text": "I no longer enjoy running; I prefer standing desk these days.", "label": 1}
+{"id": "tr_neg_0098", "text": "The bakery down the street started selling sourdough loaves.", "label": 0}
+{"id": "tr_neg_0025", "text": "How do you pronounce the name of the tool Ansible?", "label": 0}
+{"id": "tr_pos_0203", "text": "Effective immediately, cap the budget at 250 dollars.", "label": 1}
+{"id": "tr_neg_0213", "text": "What are three good stretches for stiff shoulders?", "label": 0}
+{"id": "tr_pos_0036", "text": "Starting this sprint, the team must standardize on Kafka.", "label": 1}
+{"id": "tr_pos_0115", "text": "For the next three days I am staying in Atlanta for a summit.", "label": 1}
+{"id": "tr_neg_0096", "text": "How does garbage collection handle circular references in Python?", "label": 0}
+{"id": "tr_pos_0110", "text": "Starting this sprint, the team must standardize on PlanetScale.", "label": 1}
+{"id": "tr_pos_0116", "text": "Cancel the haircut \u2014 I won't be able to attend.", "label": 1}
