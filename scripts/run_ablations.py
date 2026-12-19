@@ -16,21 +16,26 @@ from typing import Any
 import pandas as pd
 
 from chronomem.architectures.temporal_memory import TemporalMemoryArchitecture
-from chronomem.classifier import RuleBasedTemporalGate, TfidfLogRegTemporalGate
+from chronomem.classifier import (
+    MiniLMLogRegTemporalGate,
+    RuleBasedTemporalGate,
+    TfidfLogRegTemporalGate,
+)
 from chronomem.config import LLMProviderName, load_settings
 from chronomem.evaluation import LLMJudge, load_eval_dataset, score_case
 from chronomem.llm import create_llm_provider
 
 
-def _build_variants(gate_model_path: Path) -> list[tuple[str, dict[str, Any]]]:
-    tfidf_gate = (
-        TfidfLogRegTemporalGate.load(gate_model_path)
-        if gate_model_path.exists()
-        else RuleBasedTemporalGate()
-    )
+def _build_variants(minilm_path: Path, tfidf_path: Path) -> list[tuple[str, dict[str, Any]]]:
+    if minilm_path.exists():
+        gate = MiniLMLogRegTemporalGate.load(minilm_path)
+    elif tfidf_path.exists():
+        gate = TfidfLogRegTemporalGate.load(tfidf_path)
+    else:
+        gate = RuleBasedTemporalGate()
     return [
         ("D_full", {}),
-        ("D_with_ml_gate", {"temporal_gate": tfidf_gate}),
+        ("D_with_minilm_gate", {"temporal_gate": gate}),
         ("D_no_conflict_detection", {"enable_conflict_detection": False}),
         ("D_no_temporary_tag", {"enable_temporary_tag": False}),
         ("D_no_validity_check", {"enable_validity_check": False}),
@@ -69,7 +74,10 @@ def main() -> None:
         else None
     )
     cases = load_eval_dataset(args.dataset)
-    variants = _build_variants(Path("models/gate_tfidf_logreg.joblib"))
+    variants = _build_variants(
+        Path("models/gate_minilm_logreg.joblib"),
+        Path("models/gate_tfidf_logreg.joblib"),
+    )
 
     all_rows: list[dict[str, Any]] = []
     for variant_name, kwargs in variants:
