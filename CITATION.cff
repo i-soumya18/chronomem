@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "ChronoMem: Time-Aware Memory for AI Agents"
+message: "If you use ChronoMem, its datasets, or its benchmark results in your research or engineering work, please cite it using this metadata."
+type: software
+authors:
+  - alias: i-soumya18
+repository-code: "https://github.com/i-soumya18/chronomem"
+url: "https://github.com/i-soumya18/chronomem"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-19"
+keywords:
+  - agent-memory
+  - temporal-memory
+  - rag
+  - conflict-detection
+  - llm-evaluation
+  - benchmark
+  - reproducible-research

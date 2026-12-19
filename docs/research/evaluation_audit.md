@@ -3,9 +3,9 @@
 - **Audit Date:** 2026-12-19
 - **Auditor Scope:** Stage 1A — Programmatic verification of configs, 3×3 judge-matrix selection, failure forensics, write-time vs. read-time cost amortization, limitations, and hypothesis verdict.
 - **Primary Audited Artifacts:**
-  - Datasets: [eval_100.jsonl](file:///home/sahoo/Projects/research/chronomem/data/eval_100.jsonl), [eval_slice_14.jsonl](file:///home/sahoo/Projects/research/chronomem/data/eval_slice_14.jsonl)
-  - Full 100-case run (single generator, cross-family judge): [matrix_v2_judged_by_gemini.json](file:///home/sahoo/Projects/research/chronomem/results/full_100/matrix_v2_judged_by_gemini.json), [matrix_v2_summary.csv](file:///home/sahoo/Projects/research/chronomem/results/full_100/matrix_v2_summary.csv)
-  - 3×3 validation matrix (14-case slice): [matrix_v2_judged_by_gemini.json](file:///home/sahoo/Projects/research/chronomem/results/matrix_v2/matrix_v2_judged_by_gemini.json), [matrix_v2_judged_by_openai.json](file:///home/sahoo/Projects/research/chronomem/results/matrix_v2/matrix_v2_judged_by_openai.json), [matrix_v2_judged_by_local.json](file:///home/sahoo/Projects/research/chronomem/results/matrix_v2/matrix_v2_judged_by_local.json), [matrix_v2_summary.csv](file:///home/sahoo/Projects/research/chronomem/results/matrix_v2/matrix_v2_summary.csv)
+  - Datasets: [eval_100.jsonl](../../data/eval_100.jsonl), [eval_slice_14.jsonl](../../data/eval_slice_14.jsonl)
+  - Full 100-case run (single generator, cross-family judge): [matrix_v2_judged_by_gemini.json](../../results/full_100/matrix_v2_judged_by_gemini.json), [matrix_v2_summary.csv](../../results/full_100/matrix_v2_summary.csv)
+  - 3×3 validation matrix (14-case slice): [matrix_v2_judged_by_gemini.json](../../results/matrix_v2/matrix_v2_judged_by_gemini.json), [matrix_v2_judged_by_openai.json](../../results/matrix_v2/matrix_v2_judged_by_openai.json), [matrix_v2_judged_by_local.json](../../results/matrix_v2/matrix_v2_judged_by_local.json), [matrix_v2_summary.csv](../../results/matrix_v2/matrix_v2_summary.csv)
 - **Verification Note:** Every count, ratio, percentile, $\kappa$ statistic, p-value, and trace excerpt below was computed programmatically with `.venv/bin/python` directly against the repository JSON/JSONL artifacts and source files. No `.env` values were read or logged.
 
 ---
@@ -14,12 +14,12 @@
 
 ### 1.1 Exact Model Identifiers & Roles
 
-Verified directly from the `model` and `judge_model` fields in `results/matrix_v2/*.json`, `results/full_100/matrix_v2_judged_by_gemini.json`, and defaults in [config.py](file:///home/sahoo/Projects/research/chronomem/src/chronomem/config.py#L41-L54):
+Verified directly from the `model` and `judge_model` fields in `results/matrix_v2/*.json`, `results/full_100/matrix_v2_judged_by_gemini.json`, and defaults in [config.py](../../src/chronomem/config.py#L41-L54):
 
 | Provider Key | Exact Model ID in Artifacts | Code Default (`config.py`) | API Surface / Adapter | Role in `matrix_v2` (14-case) | Role in `full_100` (100-case) |
 | --- | --- | --- | --- | --- | --- |
-| `openai` | `gpt-6-luna` | `gpt-4o-mini` (overridden at runtime) | OpenAI Chat Completions (`max_completion_tokens`) — [openai_provider.py](file:///home/sahoo/Projects/research/chronomem/src/chronomem/llm/openai_provider.py#L66-L75) | Generator + Judge | Generator (400 predictions) |
-| `gemini` | `gemini-3.8-flash` | `gemini-3.8-flash` | `google-genai` (`models.generate_content` if `vertexai=True`, else `interactions.create`) — [gemini_provider.py](file:///home/sahoo/Projects/research/chronomem/src/chronomem/llm/gemini_provider.py#L66-L166) | Generator + Judge | Judge (400 verdicts) |
+| `openai` | `gpt-6-luna` | `gpt-4o-mini` (overridden at runtime) | OpenAI Chat Completions (`max_completion_tokens`) — [openai_provider.py](../../src/chronomem/llm/openai_provider.py#L66-L75) | Generator + Judge | Generator (400 predictions) |
+| `gemini` | `gemini-3.8-flash` | `gemini-3.8-flash` | `google-genai` (`models.generate_content` if `vertexai=True`, else `interactions.create`) — [gemini_provider.py](../../src/chronomem/llm/gemini_provider.py#L66-L166) | Generator + Judge | Judge (400 verdicts) |
 | `local` | `unsloth/Qwen3.5-4B-GGUF:UD-Q2_K_XL` | `unsloth/Qwen3.5-4B-GGUF:UD-Q2_K_XL` | OpenAI-compatible HTTP (`http://127.0.0.1:8888/v1`, `max_tokens`) | Generator + Judge | Not run |
 
 ### 1.2 Runtime & Package Versions (`.venv/bin/python`)
@@ -31,7 +31,7 @@ Verified directly from the `model` and `judge_model` fields in `results/matrix_v
 | `openai` | `3.74.1` | OpenAI & local OpenAI-compatible server SDK |
 | `chromadb` | `1.5.9` | Persistent vector store (`PersistentClient`) |
 | `onnxruntime` | `1.32.0` | Runs ChromaDB built-in ONNX embeddings |
-| `sentence-transformers` | *Not installed* | Triggers ONNX `DefaultEmbeddingFunction()` fallback ([vector_store.py](file:///home/sahoo/Projects/research/chronomem/src/chronomem/storage/vector_store.py#L57-L66)) |
+| `sentence-transformers` | *Not installed* | Triggers ONNX `DefaultEmbeddingFunction()` fallback ([vector_store.py](../../src/chronomem/storage/vector_store.py#L57-L66)) |
 | `tokenizers` | `0.23.3` | Tokenizer dependency |
 | `streamlit` | `1.68.0` | Dashboard runtime |
 | `altair` | `6.4.0` | Dashboard charting |
@@ -45,18 +45,18 @@ Verified directly from the `model` and `judge_model` fields in `results/matrix_v
 
 | Component | Parameter | Value | Source |
 | --- | --- | --- | --- |
-| Decoding (global) | `llm_temperature` | `0.0` | [config.py:31](file:///home/sahoo/Projects/research/chronomem/src/chronomem/config.py#L31) |
-| Decoding (OpenAI fallback) | Temperature retry | Drops `temperature` and retries with API default when error message contains `"temperature"` (specifically documented for reasoning/next-gen models such as `gpt-6-luna`) | [openai_provider.py:80-87](file:///home/sahoo/Projects/research/chronomem/src/chronomem/llm/openai_provider.py#L80-L87) |
-| Decoding (answer calls) | `llm_max_tokens` | `1024` (`max_completion_tokens` for `openai`, `max_tokens` for `local`, `max_output_tokens` for `gemini`) | [config.py:32](file:///home/sahoo/Projects/research/chronomem/src/chronomem/config.py#L32), [openai_provider.py:71-74](file:///home/sahoo/Projects/research/chronomem/src/chronomem/llm/openai_provider.py#L71-L74) |
-| Decoding (D extraction) | `temperature` / `max_tokens` | `0.0` / `512` (per ingested turn) | [temporal_memory.py:218-223](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/temporal_memory.py#L218-L223) |
-| Decoding (LLM judge) | `temperature` / `max_tokens` | `0.0` / `4096` | [judge.py:79-84](file:///home/sahoo/Projects/research/chronomem/src/chronomem/evaluation/judge.py#L79-L84) |
-| Timeout | `llm_timeout_s` | `60.0` s | [config.py:33](file:///home/sahoo/Projects/research/chronomem/src/chronomem/config.py#L33) |
-| Embeddings | Model & backend | `all-MiniLM-L6-v2` via ChromaDB `DefaultEmbeddingFunction()` (ONNX; `sentence-transformers` not installed) | [config.py:57](file:///home/sahoo/Projects/research/chronomem/src/chronomem/config.py#L57), [vector_store.py:57-66](file:///home/sahoo/Projects/research/chronomem/src/chronomem/storage/vector_store.py#L57-L66) |
-| Architecture B (`B_vector_rag`) | `top_k` | `5` | [vector_rag.py:35](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/vector_rag.py#L35) |
-| Architecture C (`C_recency_rag`) | `top_k`, `recency_half_life_days`, `recency_weight`, `candidate_multiplier` | `5`, `30.0`, `0.5`, `3` (fetches `max(top_k * 3, len(turns))` candidates, scores `(1 - w) * (1 / (1 + d)) + w * 0.5^(age_days / half_life)`) | [recency_rag.py:29-43](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/recency_rag.py#L29-L43), [recency_rag.py:66-69](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/recency_rag.py#L66-L69), [recency_rag.py:116](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/recency_rag.py#L116) |
-| Architecture D (`D_temporal_memory`) | `top_k`, `temporal_gate`, ablations | `top_k=5`; `temporal_gate=None` during `matrix_v2` & `full_100` (all turns extracted); `conflict_detection=True`, `temporary_tag=True`, `validity_check=True`, `raw_fallback=True` | [temporal_memory.py:149-157](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/temporal_memory.py#L149-L157) |
-| Dataset generation | Deterministic seed | `SEED = 42` (`n=100` cases, 643 turns total, 3 distractor turns/case) | [generate_dataset.py:17](file:///home/sahoo/Projects/research/chronomem/scripts/generate_dataset.py#L17), [generate_dataset.py:44](file:///home/sahoo/Projects/research/chronomem/scripts/generate_dataset.py#L44) |
-| Store isolation | Per-provider DB/vector paths | `data/chronomem_{provider}.db` and `data/chroma_{provider}`; `arch.reset()` called before every case | [run_matrix_eval.py:38-42](file:///home/sahoo/Projects/research/chronomem/scripts/run_matrix_eval.py#L38-L42), [runner.py:65](file:///home/sahoo/Projects/research/chronomem/src/chronomem/evaluation/runner.py#L65) |
+| Decoding (global) | `llm_temperature` | `0.0` | [config.py:31](../../src/chronomem/config.py#L31) |
+| Decoding (OpenAI fallback) | Temperature retry | Drops `temperature` and retries with API default when error message contains `"temperature"` (specifically documented for reasoning/next-gen models such as `gpt-6-luna`) | [openai_provider.py:80-87](../../src/chronomem/llm/openai_provider.py#L80-L87) |
+| Decoding (answer calls) | `llm_max_tokens` | `1024` (`max_completion_tokens` for `openai`, `max_tokens` for `local`, `max_output_tokens` for `gemini`) | [config.py:32](../../src/chronomem/config.py#L32), [openai_provider.py:71-74](../../src/chronomem/llm/openai_provider.py#L71-L74) |
+| Decoding (D extraction) | `temperature` / `max_tokens` | `0.0` / `512` (per ingested turn) | [temporal_memory.py:218-223](../../src/chronomem/architectures/temporal_memory.py#L218-L223) |
+| Decoding (LLM judge) | `temperature` / `max_tokens` | `0.0` / `4096` | [judge.py:79-84](../../src/chronomem/evaluation/judge.py#L79-L84) |
+| Timeout | `llm_timeout_s` | `60.0` s | [config.py:33](../../src/chronomem/config.py#L33) |
+| Embeddings | Model & backend | `all-MiniLM-L6-v2` via ChromaDB `DefaultEmbeddingFunction()` (ONNX; `sentence-transformers` not installed) | [config.py:57](../../src/chronomem/config.py#L57), [vector_store.py:57-66](../../src/chronomem/storage/vector_store.py#L57-L66) |
+| Architecture B (`B_vector_rag`) | `top_k` | `5` | [vector_rag.py:35](../../src/chronomem/architectures/vector_rag.py#L35) |
+| Architecture C (`C_recency_rag`) | `top_k`, `recency_half_life_days`, `recency_weight`, `candidate_multiplier` | `5`, `30.0`, `0.5`, `3` (fetches `max(top_k * 3, len(turns))` candidates, scores `(1 - w) * (1 / (1 + d)) + w * 0.5^(age_days / half_life)`) | [recency_rag.py:29-43](../../src/chronomem/architectures/recency_rag.py#L29-L43), [recency_rag.py:66-69](../../src/chronomem/architectures/recency_rag.py#L66-L69), [recency_rag.py:116](../../src/chronomem/architectures/recency_rag.py#L116) |
+| Architecture D (`D_temporal_memory`) | `top_k`, `temporal_gate`, ablations | `top_k=5`; `temporal_gate=None` during `matrix_v2` & `full_100` (all turns extracted); `conflict_detection=True`, `temporary_tag=True`, `validity_check=True`, `raw_fallback=True` | [temporal_memory.py:149-157](../../src/chronomem/architectures/temporal_memory.py#L149-L157) |
+| Dataset generation | Deterministic seed | `SEED = 42` (`n=100` cases, 643 turns total, 3 distractor turns/case) | [generate_dataset.py:17](../../scripts/generate_dataset.py#L17), [generate_dataset.py:44](../../scripts/generate_dataset.py#L44) |
+| Store isolation | Per-provider DB/vector paths | `data/chronomem_{provider}.db` and `data/chroma_{provider}`; `arch.reset()` called before every case | [run_matrix_eval.py:38-42](../../scripts/run_matrix_eval.py#L38-L42), [runner.py:65](../../src/chronomem/evaluation/runner.py#L65) |
 | Repository timeline | Relevant commits | `37b8448` (v2 matrix runner) → `8b3ba85` (predicate normalization + explicit update cues in `D`) → `bfecbaf` (added `TemporalGate`, ablation flags, split latency/token metadata, `eval_500` — *after* `full_100` was generated) | `git log -n 8 --oneline` |
 
 > **Observability Note:** Because `openai` drops `temperature=0.0` on models that reject non-default temperatures (`gpt-6-luna`), `openai` generation and judging cannot be assumed strictly deterministic (`temp=0`) in the same way as `gemini` or `local`.
@@ -67,12 +67,12 @@ Verified directly from the `model` and `judge_model` fields in `results/matrix_v
 
 ### 2.1 Sampling Design & Generate-Once, Judge-3× Protocol
 
-The validation slice ([eval_slice_14.jsonl](file:///home/sahoo/Projects/research/chronomem/data/eval_slice_14.jsonl)) contains **14 stratified cases** — exactly **2 cases per category** across all 7 categories (`changing_preferences`, `relocation_and_travel`, `cancelled_appointments`, `updated_requirements`, `contradictory_instructions`, `historical_retrieval`, `unresolvable_conflict`):
+The validation slice ([eval_slice_14.jsonl](../../data/eval_slice_14.jsonl)) contains **14 stratified cases** — exactly **2 cases per category** across all 7 categories (`changing_preferences`, `relocation_and_travel`, `cancelled_appointments`, `updated_requirements`, `contradictory_instructions`, `historical_retrieval`, `unresolvable_conflict`):
 
 - Case IDs: `pref-001`, `pref-002`, `reloc-001`, `reloc-002`, `cancel-001`, `cancel-002`, `req-001`, `req-002`, `contra-001`, `contra-002`, `hist-001`, `hist-002`, `conflict-001`, `conflict-002` (all 14 are present in `eval_100.jsonl`).
 - Turn lengths: min `5`, max `8`, mean `6.36`, median `6.0` (89 turns total); `is_historical_query=2`, `has_conflict=2`, non-empty `stale_values=8`.
 
-In [run_matrix_eval.py](file:///home/sahoo/Projects/research/chronomem/scripts/run_matrix_eval.py#L64-L160), generation and judging are decoupled (**generate-once, judge-3×**):
+In [run_matrix_eval.py](../../scripts/run_matrix_eval.py#L64-L160), generation and judging are decoupled (**generate-once, judge-3×**):
 - **Unique predictions generated:** $3\text{ providers} \times 4\text{ architectures} \times 14\text{ cases} = \mathbf{168}$ unique prediction records.
 - **Total judge verdicts:** $168 \times 3\text{ judges} = \mathbf{504}$ verdicts.
 - **Programmatic integrity check:** `168/168` prediction keys match across all 3 judge JSON files, `168/168` `predicted_answer` strings are **byte-for-byte identical** across all 3 judges, and `judge_parse_failed` is **`0 / 504` (`0.0%`)** (`judge_used=168` per judge).
@@ -122,7 +122,7 @@ Accuracy graded per generator (`56` predictions = `4 archs × 14 cases` each):
 
 ## 3. Manual Forensic Inspection of All 4 `D_temporal_memory` Failures (`full_100`)
 
-Out of 100 cases in [matrix_v2_judged_by_gemini.json](file:///home/sahoo/Projects/research/chronomem/results/full_100/matrix_v2_judged_by_gemini.json), `D_temporal_memory` scored **`is_correct = False` on exactly 4 cases** (`pref-009`, `cancel-001`, `cancel-005`, `conflict-001`), with **`used_stale_memory = 0 / 100`**.
+Out of 100 cases in [matrix_v2_judged_by_gemini.json](../../results/full_100/matrix_v2_judged_by_gemini.json), `D_temporal_memory` scored **`is_correct = False` on exactly 4 cases** (`pref-009`, `cancel-001`, `cancel-005`, `conflict-001`), with **`used_stale_memory = 0 / 100`**.
 
 ### 3.1 Case-by-Case Forensic Records
 
@@ -162,7 +162,7 @@ Out of 100 cases in [matrix_v2_judged_by_gemini.json](file:///home/sahoo/Project
 - **Flags:** `is_correct=False`, `used_stale_memory=False`, `detected_conflict=False`, `conflict_correct=True`, `needs_recheck=False`
 - **Usage:** `input_tokens=2016`, `output_tokens=1083`, `total_tokens=3099`, `latency_ms=28190.84`
 - **Baseline `B_vector_rag`:** `is_correct=False` (`"You asked to cancel your December 18 appointment, but I don’t have confirmation that the cancellation was completed."`, `386` tok, `3774.24` ms).
-- **Root-Cause Failure Taxonomy:** **Cancellation request vs. completion epistemic hedging (answer-synthesis prompt rule gap).** The SQLite store/conflict flags behaved properly (`detected_conflict=False`, `needs_recheck=False`), but when `D` formatted the cancelled fact with `(source: "Please cancel my dentist appointment...")` ([temporal_memory.py:415-419](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/temporal_memory.py#L415-L419)), `gpt-6-luna` read the raw imperative `"Please cancel..."` and refused to assert cancellation without an explicit confirmation turn.
+- **Root-Cause Failure Taxonomy:** **Cancellation request vs. completion epistemic hedging (answer-synthesis prompt rule gap).** The SQLite store/conflict flags behaved properly (`detected_conflict=False`, `needs_recheck=False`), but when `D` formatted the cancelled fact with `(source: "Please cancel my dentist appointment...")` ([temporal_memory.py:415-419](../../src/chronomem/architectures/temporal_memory.py#L415-L419)), `gpt-6-luna` read the raw imperative `"Please cancel..."` and refused to assert cancellation without an explicit confirmation turn.
 - **Remediation:** Add an explicit rule in `D`'s synthesis prompt: *"Items listed under `Cancelled Items (No Longer Active)` are treated as cancelled in memory state; answer 'No, it was cancelled' directly unless the prompt specifically asks about external confirmation."* (Alternatively, benchmark task wording itself can separate "did the user cancel" from "did the provider confirm".)
 
 #### Failure 3: `cancel-005` (`cancelled_appointments`, `has_conflict=False`, `is_historical_query=False`)
@@ -228,7 +228,7 @@ Out of 100 cases in [matrix_v2_judged_by_gemini.json](file:///home/sahoo/Project
 
 ### 4.1 Combined End-to-End Token & Latency Distribution (`full_100`, $N = 100$ per Architecture)
 
-Exact statistics computed from [matrix_v2_judged_by_gemini.json](file:///home/sahoo/Projects/research/chronomem/results/full_100/matrix_v2_judged_by_gemini.json):
+Exact statistics computed from [matrix_v2_judged_by_gemini.json](../../results/full_100/matrix_v2_judged_by_gemini.json):
 
 | Architecture | Mean `total_tokens` | Median | p95 (lin / nr) | Min–Max | Mean `input` | Mean `output` | Mean `latency_ms` | Median | p95 (lin / nr) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ Exact statistics computed from [matrix_v2_judged_by_gemini.json](file:///home/sa
 - **Architectural distinction:**
   - **Write-time ingestion cost ($W$):** Paid **once per written turn** (extraction LLM call + SQLite upsert + ChromaDB upsert). In `full_100`, `D` ran `6.43` extraction LLM calls per case on average (100% of turns, because `TemporalGate` was added later in commit `bfecbaf`).
   - **Read-time inference/query cost ($Q$):** Paid **once per user query** (SQLite + ChromaDB retrieval + 1 synthesis LLM call).
-- **Important Artifact Limitation:** The saved `full_100` JSON records store only **combined** `input_tokens`, `output_tokens`, `total_tokens`, and `latency_ms` (`ingestion + query`). Separate `ingestion_tokens`, `query_tokens`, `ingestion_latency_ms`, and `query_latency_ms` fields were only added later in commit `bfecbaf` ([temporal_memory.py:572-575](file:///home/sahoo/Projects/research/chronomem/src/chronomem/architectures/temporal_memory.py#L572-L575)) and are absent from `full_100`.
+- **Important Artifact Limitation:** The saved `full_100` JSON records store only **combined** `input_tokens`, `output_tokens`, `total_tokens`, and `latency_ms` (`ingestion + query`). Separate `ingestion_tokens`, `query_tokens`, `ingestion_latency_ms`, and `query_latency_ms` fields were only added later in commit `bfecbaf` ([temporal_memory.py:572-575](../../src/chronomem/architectures/temporal_memory.py#L572-L575)) and are absent from `full_100`.
 
 ### 4.3 Empirical Turn-Scaling Check (OLS on `full_100`)
 
@@ -286,7 +286,7 @@ Using $\text{Amortized Cost}(N) = \dfrac{W}{N} + Q$ where $W = D_{\text{mean}} -
 1. **Short conversation histories (5–8 turns):** `eval_100.jsonl` averages only `6.43` turns/case (`max = 8`, `57.9` chars/turn). Every baseline easily fits the entire history in a single context window (`A` mean `343` tok), preventing evaluation of long-horizon retrieval degradation, context-window saturation, or where `D` outperforms `A` on token cost.
 2. **Single-generator 100-case benchmark (`gpt-6-luna` only):** Only `openai` (`gpt-6-luna`) completed all 100 cases. Because `D` trailed `B_vector_rag` on `gemini-3.8-flash` and `Qwen3.5-4B` in the 14-case slice, `96%` accuracy on `full_100` does **not** generalize across model families without running `full_100` (or `eval_500`) on Gemini and local models.
 3. **Single-judge 100-case benchmark (`gemini-3.8-flash` only, no human $\kappa$):** Although `gemini` and `openai` agreed on `97.6%` ($\kappa = 0.929$) of `is_correct` verdicts in the 14-case slice, `full_100` relies on a single LLM judge with zero human-labeled calibration slice.
-4. **Synthetic templated dataset (single seed `42`):** All 100 cases come from one deterministic generator (`SEED=42`) using recurring phrasing templates and a fixed pool of 12 distractors (`_DISTRACTORS` in [generate_dataset.py:20-33](file:///home/sahoo/Projects/research/chronomem/scripts/generate_dataset.py#L20-L33)). As shown by `pref-002` vs. `pref-009` and `cancel-001` vs. `cancel-005`, template artifacts drive correlated failures and may overstate gains over real conversational messiness.
+4. **Synthetic templated dataset (single seed `42`):** All 100 cases come from one deterministic generator (`SEED=42`) using recurring phrasing templates and a fixed pool of 12 distractors (`_DISTRACTORS` in [generate_dataset.py:20-33](../../scripts/generate_dataset.py#L20-L33)). As shown by `pref-002` vs. `pref-009` and `cancel-001` vs. `cancel-005`, template artifacts drive correlated failures and may overstate gains over real conversational messiness.
 5. **Single-user, sequential writer assumption:** Every test case simulates one user (`role="user"`) issuing isolated, chronologically sorted turns with `reset()` called between cases. Multi-agent concurrent writes, conflicting user/assistant sources, cross-session entity resolution, and out-of-order network arrivals are untested.
 6. **Combined ingestion + query telemetry & missing USD/trace fields in `full_100`:** Saved `full_100` records conflate write-time and read-time `total_tokens` / `latency_ms` (split fields arrived post-run in commit `bfecbaf`), omit internal `metadata` (`active_fact_ids`, `conflicted_fact_ids`, `extraction_parse_failures`, blocking exact root-cause proof for `conflict-001`), and record `cost_usd = 0.0` because pricing env vars were unset.
 
@@ -294,7 +294,7 @@ Using $\text{Amortized Cost}(N) = \dfrac{W}{N} + Q$ where $W = D_{\text{mean}} -
 
 ## 6. Hypothesis Verdict Evidence
 
-> **Original Hypothesis** ([hypothesis_and_protocol.md:8](file:///home/sahoo/Projects/research/chronomem/docs/research/hypothesis_and_protocol.md#L8)): *"Explicit temporal validity and conflict detection (Architecture D) can reduce stale-memory errors while maintaining historical knowledge and reasonable inference costs compared to full history (A), vector RAG (B), and recency-weighted RAG (C)."*
+> **Original Hypothesis** ([hypothesis_and_protocol.md:8](../../docs/research/hypothesis_and_protocol.md#L8)): *"Explicit temporal validity and conflict detection (Architecture D) can reduce stale-memory errors while maintaining historical knowledge and reasonable inference costs compared to full history (A), vector RAG (B), and recency-weighted RAG (C)."*
 
 ### Verdict: **PARTIALLY SUPPORTED**
 

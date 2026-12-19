@@ -8,8 +8,8 @@ version = "0.1.0"
 description = "Time-Aware Memory for AI Agents — reproducible benchmark comparing full history, vector RAG, recency-weighted RAG, and temporal memory with conflict detection."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
-authors = [{ name = "Somu" }]
+license = { file = "LICENSE" }
+authors = [{ name = "i-soumya18" }]
 dependencies = [
     "pydantic>=2.7.0",
     "pydantic-settings>=2.3.0",
@@ -57,6 +57,11 @@ all = [
 
 [project.scripts]
 chronomem-bench = "chronomem.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/i-soumya18/chronomem"
+Repository = "https://github.com/i-soumya18/chronomem"
+Issues = "https://github.com/i-soumya18/chronomem/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/chronomem"]
