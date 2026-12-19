@@ -64,10 +64,14 @@ data/chroma*/
 <db_path>
 
 # ============================================================
-# Benchmark outputs (keep folder via .gitkeep)
+# Benchmark outputs (keep folder via .gitkeep + published runs)
 # ============================================================
 results/*
 !results/.gitkeep
+!results/full_100/
+!results/full_100/*
+!results/matrix_v2/
+!results/matrix_v2/*
 
 # ============================================================
 # Testing / tooling
