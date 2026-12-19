@@ -8,6 +8,7 @@ Run (after installing dashboard extras):
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +22,24 @@ ARCH_LABELS = {
     "C_recency_rag": "C: Recency RAG",
     "D_temporal_memory": "D: Temporal Memory",
 }
+
+CATEGORY_LABELS = {
+    "cancelled_appointments": "Cancelled Appointments",
+    "changing_preferences": "Changing Preferences",
+    "contradictory_instructions": "Contradictory Instructions",
+    "historical_retrieval": "Historical Retrieval",
+    "relocation_and_travel": "Relocation & Travel",
+    "unresolvable_conflict": "Unresolvable Conflict",
+    "updated_requirements": "Updated Requirements",
+}
+
+
+def format_pp(val: float) -> str:
+    if val > 0:
+        return f"+{val:.1f} pp"
+    if val < 0:
+        return f"{val:.1f} pp"
+    return "0.0 pp"
 
 st.set_page_config(
     page_title="ChronoMem — Time-Aware Memory Benchmark",
@@ -146,6 +165,7 @@ with st.sidebar:
     selected_provider = st.selectbox("Generator Provider", providers)
     df = df[df["provider"] == selected_provider].copy()
     df["arch_label"] = df["architecture"].map(lambda a: ARCH_LABELS.get(a, a))
+    df["category_label"] = df["category"].map(lambda c: CATEGORY_LABELS.get(c, c))
 
     judge_name = payload.get("judge_provider") or (
         "LLMJudge" if df["judge_used"].any() else "deterministic"
@@ -185,7 +205,14 @@ with tab_overview:
         c1.metric("D Answer Accuracy", f"{d_acc:.1f}%", delta=delta_vs_b)
         c2.metric("D Stale Memory Rate", f"{d_stale:.1f}%")
         c3.metric("D Conflict Detection Acc", f"{d_conf:.1f}%")
-        c4.metric("D Avg Tokens (incl. ingest)", f"{d_tok:,.0f}")
+        c4.metric(
+            "D Avg Tokens (incl. ingest)",
+            f"{d_tok:,.0f}",
+            help=(
+                "Combined write-time ingestion extraction + "
+                "read-time query inference tokens per case."
+            ),
+        )
 
     melted = summary.melt(
         id_vars=["label"],
@@ -205,13 +232,39 @@ with tab_overview:
         alt.Chart(melted)
         .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
         .encode(
-            x=alt.X("label:N", title="Architecture", sort=list(ARCH_LABELS.values())),
-            y=alt.Y("pct:Q", title="Rate (%)", scale=alt.Scale(domain=[0, 100])),
-            color=alt.Color("metric:N", title="Metric"),
+            x=alt.X(
+                "label:N",
+                title="Architecture",
+                sort=list(ARCH_LABELS.values()),
+                axis=alt.Axis(
+                    labelAngle=0,
+                    labelLimit=200,
+                    labelPadding=8,
+                    titlePadding=10,
+                    labelOverlap=False,
+                    labelFontSize=11,
+                    labelExpr="[split(datum.label, ': ')[0], split(datum.label, ': ')[1]]",
+                ),
+            ),
+            y=alt.Y(
+                "pct:Q",
+                title="Rate (%)",
+                scale=alt.Scale(domain=[0, 100]),
+                axis=alt.Axis(labelPadding=6, titlePadding=10),
+            ),
+            color=alt.Color(
+                "metric:N",
+                title="Metric",
+                legend=alt.Legend(orient="top", columns=2, columnPadding=16, labelLimit=240),
+            ),
             xOffset="metric:N",
-            tooltip=["label:N", "metric:N", "pct:Q"],
+            tooltip=[
+                alt.Tooltip("label:N", title="Architecture"),
+                alt.Tooltip("metric:N", title="Metric"),
+                alt.Tooltip("pct:Q", title="Rate (%)", format=".1f"),
+            ],
         )
-        .properties(height=360)
+        .properties(height=380, padding={"top": 12, "right": 16, "bottom": 12, "left": 8})
     )
     st.altair_chart(bar_chart, use_container_width=True)
 
@@ -240,16 +293,27 @@ with tab_overview:
         ],
         use_container_width=True,
         hide_index=True,
+        column_config={
+            "label": "Architecture",
+            "n_cases": "Cases",
+            "answer_accuracy": "Answer Accuracy",
+            "stale_memory_rate": "Stale Memory Rate",
+            "conflict_detection_accuracy": "Conflict Detection Acc",
+            "judge_fail_rate": "Judge Parse Fail",
+            "avg_tokens": "Avg Tokens (incl. ingest)",
+            "avg_latency_ms": "Avg Latency (ms, combined)",
+        },
     )
 
 with tab_cat:
     st.subheader("Per-Category Accuracy Heatmap (%)")
     cat_df = (
-        df.groupby(["category", "arch_label"], as_index=False)
+        df.groupby(["category", "category_label", "arch_label"], as_index=False)
         .agg(acc=("is_correct", "mean"), n=("case_id", "count"))
     )
     cat_df["pct"] = (cat_df["acc"] * 100).round(1)
 
+    cat_order = sorted(cat_df["category_label"].unique())
     heatmap = (
         alt.Chart(cat_df)
         .mark_rect(cornerRadius=4)
@@ -258,125 +322,288 @@ with tab_cat:
                 "arch_label:N",
                 title="Architecture",
                 sort=list(ARCH_LABELS.values()),
-                axis=alt.Axis(labelAngle=0, labelLimit=200),
+                axis=alt.Axis(
+                    labelAngle=0,
+                    labelLimit=200,
+                    labelPadding=8,
+                    titlePadding=10,
+                    labelOverlap=False,
+                    labelFontSize=11,
+                    labelExpr="[split(datum.label, ': ')[0], split(datum.label, ': ')[1]]",
+                ),
             ),
             y=alt.Y(
-                "category:N",
+                "category_label:N",
                 title="Category",
-                axis=alt.Axis(labelLimit=260),
+                sort=cat_order,
+                axis=alt.Axis(labelLimit=260, labelPadding=8, titlePadding=10),
             ),
             color=alt.Color(
                 "pct:Q",
                 title="Accuracy (%)",
                 scale=alt.Scale(scheme="tealblues", domain=[0, 100]),
+                legend=alt.Legend(orient="top", gradientLength=200),
             ),
-            tooltip=["category:N", "arch_label:N", "pct:Q", "n:Q"],
+            tooltip=[
+                alt.Tooltip("category_label:N", title="Category"),
+                alt.Tooltip("arch_label:N", title="Architecture"),
+                alt.Tooltip("pct:Q", title="Accuracy (%)", format=".1f"),
+                alt.Tooltip("n:Q", title="Cases"),
+            ],
         )
-        .properties(height=380)
     )
     text = (
         alt.Chart(cat_df)
         .mark_text(fontWeight="bold", fontSize=13)
         .encode(
             x=alt.X("arch_label:N", sort=list(ARCH_LABELS.values())),
-            y=alt.Y("category:N"),
+            y=alt.Y("category_label:N", sort=cat_order),
             text=alt.Text("pct:Q", format=".1f"),
-            color=alt.condition(alt.datum.pct > 55, alt.value("white"), alt.value("#111827")),
+            color=alt.condition(alt.datum.pct >= 65, alt.value("white"), alt.value("#111827")),
         )
     )
-    st.altair_chart(heatmap + text, use_container_width=True)
+    st.altair_chart(
+        (heatmap + text).properties(
+            height=390,
+            padding={"top": 12, "right": 16, "bottom": 12, "left": 8},
+        ),
+        use_container_width=True,
+    )
 
     st.subheader("Error Reduction by Category (ChronoMem D vs. Vector RAG B)")
-    err_piv = cat_df.pivot(index="category", columns="arch_label", values="pct")
+    err_piv = cat_df.pivot(index="category_label", columns="arch_label", values="pct")
     b_col = ARCH_LABELS["B_vector_rag"]
     d_col = ARCH_LABELS["D_temporal_memory"]
     if b_col in err_piv.columns and d_col in err_piv.columns:
         err_rows = []
-        for cat_name, r in err_piv.iterrows():
+        for cat_label, r in err_piv.iterrows():
             b_err = 100.0 - float(r[b_col])
             d_err = 100.0 - float(r[d_col])
-            reduction_pp = b_err - d_err
+            reduction_pp = round(b_err - d_err, 1)
             err_rows.append(
                 {
-                    "category": cat_name,
+                    "category_label": cat_label,
                     "B Error (%)": round(b_err, 1),
                     "D Error (%)": round(d_err, 1),
-                    "Error Reduction (pp)": round(reduction_pp, 1),
+                    "Error Reduction (pp)": reduction_pp,
+                    "label_text": format_pp(reduction_pp),
                     "Direction": "D reduces errors" if reduction_pp >= 0 else "D increases errors",
                 }
             )
         err_df = pd.DataFrame(err_rows).sort_values("Error Reduction (pp)", ascending=False)
+        err_min = float(err_df["Error Reduction (pp)"].min())
+        err_max = float(err_df["Error Reduction (pp)"].max())
+        x_dom_min = min(-20.0, math.floor((err_min - 18.0) / 5.0) * 5.0)
+        x_dom_max = max(95.0, math.ceil((err_max + 18.0) / 5.0) * 5.0)
+        y_sort = alt.EncodingSortField(field="Error Reduction (pp)", order="descending")
+
         err_bar = (
             alt.Chart(err_df)
             .mark_bar(cornerRadius=4)
             .encode(
-                y=alt.Y("category:N", title="Category", sort="-x", axis=alt.Axis(labelLimit=260)),
-                x=alt.X("Error Reduction (pp):Q", title="Error Rate Reduction vs. Vector RAG (pp)"),
+                y=alt.Y(
+                    "category_label:N",
+                    title="Category",
+                    sort=y_sort,
+                    axis=alt.Axis(labelLimit=260, labelPadding=8, titlePadding=10),
+                ),
+                x=alt.X(
+                    "Error Reduction (pp):Q",
+                    title="Error Rate Reduction vs. Vector RAG (pp)",
+                    scale=alt.Scale(domain=[x_dom_min, x_dom_max]),
+                    axis=alt.Axis(labelPadding=6, titlePadding=10),
+                ),
                 color=alt.Color(
                     "Direction:N",
                     scale=alt.Scale(
                         domain=["D reduces errors", "D increases errors"],
                         range=["#10B981", "#EF4444"],
                     ),
-                    legend=alt.Legend(title=""),
+                    legend=alt.Legend(orient="top", title="", labelLimit=240),
                 ),
                 tooltip=[
-                    "category:N",
-                    "B Error (%):Q",
-                    "D Error (%):Q",
-                    "Error Reduction (pp):Q",
+                    alt.Tooltip("category_label:N", title="Category"),
+                    alt.Tooltip("B Error (%):Q", format=".1f"),
+                    alt.Tooltip("D Error (%):Q", format=".1f"),
+                    alt.Tooltip("Error Reduction (pp):Q", format="+.1f"),
                 ],
             )
-            .properties(height=300)
         )
-        zero_rule = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(strokeDash=[4, 4]).encode(x="x:Q")
-        st.altair_chart(err_bar + zero_rule, use_container_width=True)
+        err_labels_pos = (
+            alt.Chart(err_df)
+            .transform_filter(alt.datum["Error Reduction (pp)"] >= 0)
+            .mark_text(
+                align="left",
+                dx=6,
+                fontSize=12,
+                fontWeight="bold",
+                color="#E5E7EB",
+                clip=False,
+            )
+            .encode(
+                y=alt.Y("category_label:N", sort=y_sort),
+                x=alt.X("Error Reduction (pp):Q"),
+                text="label_text:N",
+            )
+        )
+        err_labels_neg = (
+            alt.Chart(err_df)
+            .transform_filter(alt.datum["Error Reduction (pp)"] < 0)
+            .mark_text(
+                align="right",
+                dx=-6,
+                fontSize=12,
+                fontWeight="bold",
+                color="#E5E7EB",
+                clip=False,
+            )
+            .encode(
+                y=alt.Y("category_label:N", sort=y_sort),
+                x=alt.X("Error Reduction (pp):Q"),
+                text="label_text:N",
+            )
+        )
+        zero_rule = (
+            alt.Chart(pd.DataFrame({"x": [0]}))
+            .mark_rule(strokeDash=[4, 4], color="#9CA3AF", strokeWidth=1.5)
+            .encode(x="x:Q")
+        )
+        st.altair_chart(
+            (err_bar + zero_rule + err_labels_pos + err_labels_neg).properties(
+                height=340,
+                padding={"top": 12, "right": 28, "bottom": 12, "left": 8},
+            ),
+            use_container_width=True,
+        )
     else:
         st.info("Run both `B_vector_rag` and `D_temporal_memory` to view error reduction.")
 
 with tab_pareto:
-    st.subheader("Accuracy vs. Token Cost (Bubble Size = Avg Latency)")
+    st.subheader("Accuracy vs. Token Cost (Bubble Size = Avg Combined Latency)")
     pareto_df = summary.copy()
     pareto_df["acc_pct"] = (pareto_df["answer_accuracy"] * 100).round(1)
     pareto_df["avg_lat_s"] = (pareto_df["avg_latency_ms"] / 1000.0).round(2)
 
-    pareto_df["label_dy"] = pareto_df["architecture"].map(
-        {
-            "A_full_history": -18,
-            "B_vector_rag": -28,
-            "C_recency_rag": 24,
-            "D_temporal_memory": -24,
-        }
+    min_tok = float(pareto_df["avg_tokens"].min())
+    max_tok = float(pareto_df["avg_tokens"].max())
+    use_default_log_ticks = min_tok >= 200 and max_tok <= 6000
+    x_log_min = 200.0 if use_default_log_ticks else max(10.0, min_tok * 0.65)
+    x_log_max = 6000.0 if use_default_log_ticks else max_tok * 1.85
+    x_axis = (
+        alt.Axis(
+            values=[250, 500, 1000, 2000, 4000],
+            format=",.0f",
+            labelPadding=8,
+            titlePadding=10,
+        )
+        if use_default_log_ticks
+        else alt.Axis(format=",.0f", labelPadding=8, titlePadding=10)
     )
+    min_acc = float(pareto_df["acc_pct"].min())
+    max_acc = float(pareto_df["acc_pct"].max())
+    y_dom_min = min(60.0, math.floor((min_acc - 8.0) / 5.0) * 5.0)
+    y_dom_max = max(106.0, math.ceil((max_acc + 6.0) / 2.0) * 2.0)
+
+    arch_color_scale = alt.Scale(
+        domain=list(ARCH_LABELS.values()),
+        range=["#60A5FA", "#F59E0B", "#A78BFA", "#10B981"],
+    )
+    x_enc = alt.X(
+        "avg_tokens:Q",
+        title="Avg Total Tokens per Case — Log Scale (Write-Time Ingest + Read-Time Query)",
+        scale=alt.Scale(type="log", domain=[x_log_min, x_log_max]),
+        axis=x_axis,
+    )
+    y_enc = alt.Y(
+        "acc_pct:Q",
+        title="Answer Accuracy (%)",
+        scale=alt.Scale(domain=[y_dom_min, y_dom_max]),
+        axis=alt.Axis(labelPadding=6, titlePadding=10),
+    )
+
     scatter = (
         alt.Chart(pareto_df)
-        .mark_circle(opacity=0.88)
+        .mark_circle(opacity=0.9, stroke="#0E1117", strokeWidth=1.5)
         .encode(
-            x=alt.X("avg_tokens:Q", title="Avg Total Tokens per Case (Ingestion + Query)"),
-            y=alt.Y("acc_pct:Q", title="Answer Accuracy (%)", scale=alt.Scale(domain=[60, 106])),
+            x=x_enc,
+            y=y_enc,
             size=alt.Size(
                 "avg_lat_s:Q",
                 title="Avg Latency (s)",
                 scale=alt.Scale(range=[180, 1600]),
+                legend=alt.Legend(orient="top"),
             ),
-            color=alt.Color("label:N", title="Architecture"),
-            tooltip=["label:N", "acc_pct:Q", "avg_tokens:Q", "avg_lat_s:Q"],
+            color=alt.Color(
+                "label:N",
+                title="Architecture",
+                scale=arch_color_scale,
+                legend=alt.Legend(orient="top", columns=2, columnPadding=16, labelLimit=240),
+            ),
+            tooltip=[
+                alt.Tooltip("label:N", title="Architecture"),
+                alt.Tooltip("acc_pct:Q", title="Answer Accuracy (%)", format=".1f"),
+                alt.Tooltip("avg_tokens:Q", title="Avg Tokens (incl. ingest)", format=",.1f"),
+                alt.Tooltip("avg_lat_s:Q", title="Avg Combined Latency (s)", format=".2f"),
+            ],
         )
-        .properties(height=380)
     )
-    labels = (
-        alt.Chart(pareto_df)
-        .mark_text(fontSize=12, fontWeight="bold", align="left", dx=14, dy=-4)
-        .encode(
-            x="avg_tokens:Q",
-            y="acc_pct:Q",
-            text="label:N",
-            color=alt.Color("label:N", legend=None),
-        )
-    )
-    st.altair_chart(scatter + labels, use_container_width=True)
 
-    st.subheader("Ingestion vs. Query Latency Breakdown")
+    def _pareto_label(
+        arch_key: str,
+        align: str,
+        dx: int,
+        dy: int,
+    ) -> alt.Chart:
+        return (
+            alt.Chart(pareto_df)
+            .transform_filter(alt.datum.architecture == arch_key)
+            .mark_text(
+                fontSize=12,
+                fontWeight="bold",
+                align=align,
+                dx=dx,
+                dy=dy,
+                color="#F3F4F6",
+                clip=False,
+            )
+            .encode(x="avg_tokens:Q", y="acc_pct:Q", text="label:N")
+        )
+
+    label_layers = (
+        _pareto_label("B_vector_rag", align="left", dx=0, dy=-20)
+        + _pareto_label("A_full_history", align="left", dx=16, dy=4)
+        + _pareto_label("C_recency_rag", align="left", dx=0, dy=22)
+        + _pareto_label("D_temporal_memory", align="right", dx=-28, dy=4)
+    )
+    known_archs = set(ARCH_LABELS.keys())
+    extra_df = pareto_df[~pareto_df["architecture"].isin(known_archs)]
+    if not extra_df.empty:
+        extra_labels = (
+            alt.Chart(extra_df)
+            .mark_text(
+                fontSize=12,
+                fontWeight="bold",
+                align="left",
+                dx=14,
+                dy=-4,
+                color="#F3F4F6",
+                clip=False,
+            )
+            .encode(x="avg_tokens:Q", y="acc_pct:Q", text="label:N")
+        )
+        label_layers = label_layers + extra_labels
+
+    st.altair_chart(
+        (scatter + label_layers).properties(
+            height=400,
+            padding={"top": 12, "right": 28, "bottom": 12, "left": 8},
+        ),
+        use_container_width=True,
+    )
+
+    st.subheader("Write-Time Ingestion vs. Read-Time Query Inference Latency Breakdown")
+    read_phase = "Read-Time Query Inference (per query)"
+    write_phase = "Write-Time Ingestion Extraction (est., once per turn written)"
     b_lat = (
         float(
             pareto_df.loc[pareto_df["architecture"] == "B_vector_rag", "avg_latency_ms"].iloc[0]
@@ -394,38 +621,52 @@ with tab_pareto:
             query_s = total_s
             ingest_s = 0.0
         lat_rows.append(
-            {"label": row["label"], "Phase": "Query LLM Latency", "Seconds": round(query_s, 2)}
+            {"label": row["label"], "Phase": read_phase, "Seconds": round(query_s, 2)}
         )
         lat_rows.append(
-            {
-                "label": row["label"],
-                "Phase": "Ingestion LLM Extraction (est.)",
-                "Seconds": round(ingest_s, 2),
-            }
+            {"label": row["label"], "Phase": write_phase, "Seconds": round(ingest_s, 2)}
         )
     lat_df = pd.DataFrame(lat_rows)
     lat_chart = (
         alt.Chart(lat_df)
         .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
         .encode(
-            y=alt.Y("label:N", title="Architecture", sort=list(ARCH_LABELS.values())),
-            x=alt.X("Seconds:Q", title="Avg Latency per Case (seconds)"),
+            y=alt.Y(
+                "label:N",
+                title="Architecture",
+                sort=list(ARCH_LABELS.values()),
+                axis=alt.Axis(labelLimit=200, labelPadding=8, titlePadding=10),
+            ),
+            x=alt.X(
+                "Seconds:Q",
+                title="Avg Combined Latency per Case (seconds)",
+                axis=alt.Axis(labelPadding=6, titlePadding=10),
+            ),
             color=alt.Color(
                 "Phase:N",
                 scale=alt.Scale(
-                    domain=["Query LLM Latency", "Ingestion LLM Extraction (est.)"],
+                    domain=[read_phase, write_phase],
                     range=["#3B82F6", "#F59E0B"],
                 ),
+                legend=alt.Legend(orient="top", title="Cost Phase", labelLimit=420, columns=1),
             ),
-            tooltip=["label:N", "Phase:N", "Seconds:Q"],
+            tooltip=[
+                alt.Tooltip("label:N", title="Architecture"),
+                alt.Tooltip("Phase:N", title="Cost Phase"),
+                alt.Tooltip("Seconds:Q", title="Avg Latency (s)", format=".2f"),
+            ],
         )
-        .properties(height=240)
+        .properties(height=270, padding={"top": 12, "right": 20, "bottom": 12, "left": 8})
     )
     st.altair_chart(lat_chart, use_container_width=True)
     st.info(
-        "**Honest trade-off:** `D_temporal_memory` pays ingestion extraction tokens & latency "
-        "up front (amortized per turn written). For `D`, `latency_ms` records combined ingestion "
-        "+ query time; the split above is estimated against `B_vector_rag`'s query baseline."
+        "**Write-time vs. read-time cost trade-off:** `D_temporal_memory` pays **write-time "
+        "ingestion extraction** tokens and latency once per turn written; that upfront cost "
+        "**amortizes across repeated read queries** (so in read-heavy workloads, steady-state "
+        "latency and token cost per query approach `B_vector_rag`). Note: `results/full_100` "
+        "logs **combined** `latency_ms` and `total_tokens` rather than separate ingestion/query "
+        "fields, so the split above is estimated against `B_vector_rag`'s read-time query "
+        "baseline."
     )
 
 with tab_matrix:
@@ -440,6 +681,21 @@ with tab_matrix:
         metric_choice = st.selectbox(
             "Agreement Metric",
             ["Accuracy Agreement", "Stale-Memory Agreement", "Conflict Agreement"],
+        )
+        metric_descriptions = {
+            "Accuracy Agreement": (
+                "Share of identical predictions where both judges agreed on `is_correct`."
+            ),
+            "Stale-Memory Agreement": (
+                "Share of identical predictions where both judges agreed on `used_stale_memory`."
+            ),
+            "Conflict Agreement": (
+                "Share of identical predictions where both judges agreed on `conflict_correct`."
+            ),
+        }
+        n_preds = int(agreement_df["n_predictions"].iloc[0])
+        st.caption(
+            f"{metric_descriptions[metric_choice]} (n = {n_preds} paired predictions per pair)"
         )
         judges_present = sorted(
             {
@@ -461,15 +717,27 @@ with tab_matrix:
             alt.Chart(j_heat_df)
             .mark_rect(cornerRadius=4)
             .encode(
-                x=alt.X("Judge A:N", title="Judge A", axis=alt.Axis(labelAngle=0)),
-                y=alt.Y("Judge B:N", title="Judge B"),
+                x=alt.X(
+                    "Judge A:N",
+                    title="Judge A",
+                    axis=alt.Axis(labelAngle=0, labelLimit=160, labelPadding=8, titlePadding=10),
+                ),
+                y=alt.Y(
+                    "Judge B:N",
+                    title="Judge B",
+                    axis=alt.Axis(labelAngle=0, labelLimit=160, labelPadding=8, titlePadding=10),
+                ),
                 color=alt.Color(
                     "Agreement (%):Q",
                     scale=alt.Scale(scheme="blues", domain=[80, 100]),
+                    legend=alt.Legend(orient="top", title="Agreement (%)", gradientLength=200),
                 ),
-                tooltip=["Judge A:N", "Judge B:N", "Agreement (%):Q"],
+                tooltip=[
+                    alt.Tooltip("Judge A:N"),
+                    alt.Tooltip("Judge B:N"),
+                    alt.Tooltip("Agreement (%):Q", format=".1f"),
+                ],
             )
-            .properties(height=280)
         )
         j_txt = (
             alt.Chart(j_heat_df)
@@ -479,13 +747,19 @@ with tab_matrix:
                 y="Judge B:N",
                 text=alt.Text("Agreement (%):Q", format=".1f"),
                 color=alt.condition(
-                    alt.datum["Agreement (%)"] > 90,
+                    alt.datum["Agreement (%)"] >= 94,
                     alt.value("white"),
                     alt.value("#111827"),
                 ),
             )
         )
-        st.altair_chart(j_rect + j_txt, use_container_width=True)
+        st.altair_chart(
+            (j_rect + j_txt).properties(
+                height=300,
+                padding={"top": 12, "right": 16, "bottom": 12, "left": 8},
+            ),
+            use_container_width=True,
+        )
     else:
         st.info("No `results/matrix_v2/matrix_v2_judged_by_*.json` files found.")
 
@@ -502,11 +776,13 @@ with tab_failures:
         "Architecture",
         options=sorted(df["architecture"].unique()),
         default=sorted(df["architecture"].unique()),
+        format_func=lambda a: ARCH_LABELS.get(a, a),
     )
     cat_filter = f_col2.multiselect(
         "Category",
         options=sorted(df["category"].unique()),
         default=sorted(df["category"].unique()),
+        format_func=lambda c: CATEGORY_LABELS.get(c, c),
     )
     outcome_filter = f_col3.selectbox(
         "Outcome Filter",
@@ -524,7 +800,7 @@ with tab_failures:
     st.caption(f"Showing **{len(filtered)}** record(s)")
     for _, row in filtered.iterrows():
         header = (
-            f"[{row['arch_label']}] {row['case_id']} ({row['category']}) — "
+            f"[{row['arch_label']}] {row['case_id']} ({row['category_label']}) — "
             f"ok={row['is_correct']} | stale={row['used_stale_memory']} | "
             f"conflict_ok={row['conflict_correct']}"
         )
