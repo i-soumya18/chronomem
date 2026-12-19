@@ -286,6 +286,54 @@ with tab_cat:
     )
     st.altair_chart(heatmap + text, use_container_width=True)
 
+    st.subheader("Error Reduction by Category (ChronoMem D vs. Vector RAG B)")
+    err_piv = cat_df.pivot(index="category", columns="arch_label", values="pct")
+    b_col = ARCH_LABELS["B_vector_rag"]
+    d_col = ARCH_LABELS["D_temporal_memory"]
+    if b_col in err_piv.columns and d_col in err_piv.columns:
+        err_rows = []
+        for cat_name, r in err_piv.iterrows():
+            b_err = 100.0 - float(r[b_col])
+            d_err = 100.0 - float(r[d_col])
+            reduction_pp = b_err - d_err
+            err_rows.append(
+                {
+                    "category": cat_name,
+                    "B Error (%)": round(b_err, 1),
+                    "D Error (%)": round(d_err, 1),
+                    "Error Reduction (pp)": round(reduction_pp, 1),
+                    "Direction": "D reduces errors" if reduction_pp >= 0 else "D increases errors",
+                }
+            )
+        err_df = pd.DataFrame(err_rows).sort_values("Error Reduction (pp)", ascending=False)
+        err_bar = (
+            alt.Chart(err_df)
+            .mark_bar(cornerRadius=4)
+            .encode(
+                y=alt.Y("category:N", title="Category", sort="-x", axis=alt.Axis(labelLimit=260)),
+                x=alt.X("Error Reduction (pp):Q", title="Error Rate Reduction vs. Vector RAG (pp)"),
+                color=alt.Color(
+                    "Direction:N",
+                    scale=alt.Scale(
+                        domain=["D reduces errors", "D increases errors"],
+                        range=["#10B981", "#EF4444"],
+                    ),
+                    legend=alt.Legend(title=""),
+                ),
+                tooltip=[
+                    "category:N",
+                    "B Error (%):Q",
+                    "D Error (%):Q",
+                    "Error Reduction (pp):Q",
+                ],
+            )
+            .properties(height=300)
+        )
+        zero_rule = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(strokeDash=[4, 4]).encode(x="x:Q")
+        st.altair_chart(err_bar + zero_rule, use_container_width=True)
+    else:
+        st.info("Run both `B_vector_rag` and `D_temporal_memory` to view error reduction.")
+
 with tab_pareto:
     st.subheader("Accuracy vs. Token Cost (Bubble Size = Avg Latency)")
     pareto_df = summary.copy()
@@ -327,10 +375,57 @@ with tab_pareto:
         )
     )
     st.altair_chart(scatter + labels, use_container_width=True)
+
+    st.subheader("Ingestion vs. Query Latency Breakdown")
+    b_lat = (
+        float(
+            pareto_df.loc[pareto_df["architecture"] == "B_vector_rag", "avg_latency_ms"].iloc[0]
+        )
+        if (pareto_df["architecture"] == "B_vector_rag").any()
+        else float(pareto_df["avg_latency_ms"].min())
+    )
+    lat_rows: list[dict[str, Any]] = []
+    for _, row in pareto_df.iterrows():
+        total_s = float(row["avg_latency_ms"]) / 1000.0
+        if row["architecture"] == "D_temporal_memory":
+            query_s = min(total_s, b_lat / 1000.0)
+            ingest_s = max(0.0, total_s - query_s)
+        else:
+            query_s = total_s
+            ingest_s = 0.0
+        lat_rows.append(
+            {"label": row["label"], "Phase": "Query LLM Latency", "Seconds": round(query_s, 2)}
+        )
+        lat_rows.append(
+            {
+                "label": row["label"],
+                "Phase": "Ingestion LLM Extraction (est.)",
+                "Seconds": round(ingest_s, 2),
+            }
+        )
+    lat_df = pd.DataFrame(lat_rows)
+    lat_chart = (
+        alt.Chart(lat_df)
+        .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+        .encode(
+            y=alt.Y("label:N", title="Architecture", sort=list(ARCH_LABELS.values())),
+            x=alt.X("Seconds:Q", title="Avg Latency per Case (seconds)"),
+            color=alt.Color(
+                "Phase:N",
+                scale=alt.Scale(
+                    domain=["Query LLM Latency", "Ingestion LLM Extraction (est.)"],
+                    range=["#3B82F6", "#F59E0B"],
+                ),
+            ),
+            tooltip=["label:N", "Phase:N", "Seconds:Q"],
+        )
+        .properties(height=240)
+    )
+    st.altair_chart(lat_chart, use_container_width=True)
     st.info(
-        "**Honest trade-off:** `D_temporal_memory` pays ingestion extraction tokens up front "
-        "(amortized per turn written). On short histories its total token cost is higher than "
-        "RAG, while on accuracy-critical updates (cancellations & conflicts) it dominates."
+        "**Honest trade-off:** `D_temporal_memory` pays ingestion extraction tokens & latency "
+        "up front (amortized per turn written). For `D`, `latency_ms` records combined ingestion "
+        "+ query time; the split above is estimated against `B_vector_rag`'s query baseline."
     )
 
 with tab_matrix:
@@ -340,6 +435,57 @@ with tab_matrix:
     if not agreement_df.empty:
         st.markdown("**Pairwise Inter-Judge Agreement (identical saved predictions)**")
         st.dataframe(agreement_df, use_container_width=True, hide_index=True)
+
+        st.subheader("Judge Agreement Heatmap")
+        metric_choice = st.selectbox(
+            "Agreement Metric",
+            ["Accuracy Agreement", "Stale-Memory Agreement", "Conflict Agreement"],
+        )
+        judges_present = sorted(
+            {
+                j
+                for pair in agreement_df["Judge Pair"]
+                for j in pair.split(" vs ")
+            }
+        )
+        heat_rows: list[dict[str, Any]] = [
+            {"Judge A": j, "Judge B": j, "Agreement (%)": 100.0} for j in judges_present
+        ]
+        for _, r in agreement_df.iterrows():
+            ja, jb = r["Judge Pair"].split(" vs ")
+            val = float(r[metric_choice])
+            heat_rows.append({"Judge A": ja, "Judge B": jb, "Agreement (%)": val})
+            heat_rows.append({"Judge A": jb, "Judge B": ja, "Agreement (%)": val})
+        j_heat_df = pd.DataFrame(heat_rows)
+        j_rect = (
+            alt.Chart(j_heat_df)
+            .mark_rect(cornerRadius=4)
+            .encode(
+                x=alt.X("Judge A:N", title="Judge A", axis=alt.Axis(labelAngle=0)),
+                y=alt.Y("Judge B:N", title="Judge B"),
+                color=alt.Color(
+                    "Agreement (%):Q",
+                    scale=alt.Scale(scheme="blues", domain=[80, 100]),
+                ),
+                tooltip=["Judge A:N", "Judge B:N", "Agreement (%):Q"],
+            )
+            .properties(height=280)
+        )
+        j_txt = (
+            alt.Chart(j_heat_df)
+            .mark_text(fontWeight="bold", fontSize=14)
+            .encode(
+                x="Judge A:N",
+                y="Judge B:N",
+                text=alt.Text("Agreement (%):Q", format=".1f"),
+                color=alt.condition(
+                    alt.datum["Agreement (%)"] > 90,
+                    alt.value("white"),
+                    alt.value("#111827"),
+                ),
+            )
+        )
+        st.altair_chart(j_rect + j_txt, use_container_width=True)
     else:
         st.info("No `results/matrix_v2/matrix_v2_judged_by_*.json` files found.")
 
