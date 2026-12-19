@@ -10,10 +10,20 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
-import joblib
 import numpy as np
+
+
+def _require_joblib() -> Any:
+    try:
+        import joblib
+    except ImportError as exc:
+        raise ImportError(
+            'Saving/loading trained gate classifiers requires `joblib`. '
+            'Install with: uv pip install -e ".[ml]"'
+        ) from exc
+    return joblib
 
 _TEMPORAL_RULE_RE = re.compile(
     r"\b("
@@ -60,11 +70,11 @@ class TfidfLogRegTemporalGate:
 
     @classmethod
     def load(cls, path: str | Path) -> TfidfLogRegTemporalGate:
-        return cls(joblib.load(path))
+        return cls(_require_joblib().load(path))
 
     def save(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(self._pipeline, path)
+        _require_joblib().dump(self._pipeline, path)
 
     def predict_proba(self, text: str) -> float:
         return float(self._pipeline.predict_proba([text])[0][1])  # type: ignore[attr-defined]
@@ -89,11 +99,11 @@ class MiniLMLogRegTemporalGate:
 
     @classmethod
     def load(cls, path: str | Path, embedding_fn: object | None = None) -> MiniLMLogRegTemporalGate:
-        return cls(joblib.load(path), embedding_fn=embedding_fn)
+        return cls(_require_joblib().load(path), embedding_fn=embedding_fn)
 
     def save(self, path: str | Path) -> None:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        joblib.dump(self._clf, path)
+        _require_joblib().dump(self._clf, path)
 
     def _embed(self, text: str) -> np.ndarray:
         vec = self._embedding_fn([text])  # type: ignore[operator]
