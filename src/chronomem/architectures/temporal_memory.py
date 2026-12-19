@@ -38,12 +38,15 @@ _EXTRACTION_SYSTEM_PROMPT = (
     '"predicate" (short snake_case verb/relation, e.g. "lives_in", "visiting", '
     '"morning_drink", "meeting", "project_requirement", "instruction"), '
     '"value" (concise string), '
-    '"is_temporary" (boolean — true for trips, visits, temporary stays, short-term states), '
-    '"is_cancellation" (boolean — true if cancelling an appointment/plan/event), '
-    '"is_explicit_update" (boolean — true if replacing a previous fact, e.g. moved/switched/'
-    'returned/now/changed/updated), '
+    '"is_temporary" (boolean — true ONLY for short trips, visits, temporary stays, or '
+    "this-week events), "
+    '"is_cancellation" (boolean — true ONLY when cancelling/deleting an appointment, booking, '
+    "or scheduled event; FALSE for updated rules or overriding instructions), "
+    '"is_explicit_update" (boolean — true when explicitly replacing an older fact, e.g. '
+    '"moved", "switched", "returned", "now", "changed from X to Y", "updated", '
+    '"overriding the old rule"), '
     '"confidence" (float 0.0-1.0). '
-    "If there are no factual memories, return []."
+    "If there are no factual memories (small talk/unrelated), return []."
 )
 
 _HISTORICAL_CUES = re.compile(
@@ -370,13 +373,22 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
         }
         q_toks = _query_tokens(question)
 
+        keyword_matched_facts: list[TemporalFact] = []
         relevant_facts: list[TemporalFact] = []
         for fact in all_facts:
             fact_text = f"{fact.predicate.replace('_', ' ')} {fact.value} {fact.raw_text}"
-            if fact.fact_id in hit_fact_ids or (q_toks and (q_toks & _query_tokens(fact_text))):
+            has_kw = bool(q_toks and (q_toks & _query_tokens(fact_text)))
+            if has_kw:
+                keyword_matched_facts.append(fact)
+            if fact.fact_id in hit_fact_ids or has_kw:
                 relevant_facts.append(fact)
 
-        # Fallback: if no filter matched, expose all tracked facts for validity check.
+        # Fallback: also scan raw conversation turns if structured facts missed query keywords.
+        raw_fallback_turns = [
+            t
+            for t in self._turns
+            if q_toks and (q_toks & _query_tokens(t.content))
+        ]
         if not relevant_facts:
             relevant_facts = all_facts
 
@@ -388,7 +400,10 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
 
         detected_conflict = len(conflicted) > 0
         needs_recheck = detected_conflict or (
-            not historical and len(active) == 0 and len(cancelled) == 0
+            not historical
+            and len(active) == 0
+            and len(cancelled) == 0
+            and not raw_fallback_turns
         )
         validity_state = "uncertain" if needs_recheck else "yes"
 
@@ -427,10 +442,19 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
                     )
                 )
 
-        if not any(sections) and vec_hits:
+        # Raw-turn fallback: protect against extraction misses masked by unrelated distractors.
+        if (not keyword_matched_facts and raw_fallback_turns) or (
+            not any(sections) and (raw_fallback_turns or vec_hits)
+        ):
+            fallback_lines = [
+                f"- [{t.timestamp.isoformat()}] {t.role.upper()}: {t.content}"
+                for t in raw_fallback_turns
+            ]
+            if not fallback_lines:
+                fallback_lines = [f"- {d.text}" for d in vec_hits]
             sections.append(
-                "### Raw Retrieved Memories\n"
-                + "\n".join(f"- {d.text}" for d in vec_hits)
+                "### Raw Matching Turns (Extraction Fallback)\n"
+                + "\n".join(fallback_lines)
             )
 
         context = "\n\n".join(s for s in sections if s) or "(No memories available.)"
@@ -449,7 +473,12 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
             f"Historical query: {historical}\n"
             f"{recheck_instruction}\n"
             f"Question: {question}\n"
-            "Answer concisely and accurately based strictly on the valid temporal state."
+            "Rules:\n"
+            "- For permanent-state questions (e.g. 'Where do I live?'), answer with the "
+            "ACTIVE permanent fact, NEVER a TEMPORARY visit or trip.\n"
+            "- If two matching facts conflict without an explicit override, report BOTH values "
+            "and ask to clarify rather than guessing one.\n"
+            "- Answer concisely and accurately based strictly on the valid temporal state."
         )
 
         resp = self.llm.generate(prompt, system_instruction=SYSTEM_PROMPT)

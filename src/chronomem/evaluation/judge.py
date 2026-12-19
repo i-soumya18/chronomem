@@ -80,7 +80,7 @@ class LLMJudge:
             prompt,
             system_instruction=_JUDGE_SYSTEM_PROMPT,
             temperature=0.0,
-            max_tokens=256,
+            max_tokens=4096,
         )
         parsed = _parse_json_object(resp.text)
         if parsed is None:
