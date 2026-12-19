@@ -52,11 +52,17 @@ def _ci95(values: list[float]) -> float:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="ChronoMem component ablation + multi-trial runner")
+    parser = argparse.ArgumentParser(
+        description="ChronoMem component ablation + multi-trial runner"
+    )
     parser.add_argument("--dataset", type=Path, default=Path("data/eval_slice_14.jsonl"))
     parser.add_argument("--provider", choices=["gemini", "openai", "local", "mock"], default="mock")
     parser.add_argument("--use-judge", action="store_true")
-    parser.add_argument("--judge-provider", choices=["gemini", "openai", "local", "mock"], default=None)
+    parser.add_argument(
+        "--judge-provider",
+        choices=["gemini", "openai", "local", "mock"],
+        default=None,
+    )
     parser.add_argument("--trials", type=int, default=1)
     parser.add_argument("--out", type=Path, default=Path("results/ablation_report.json"))
     args = parser.parse_args()
@@ -81,7 +87,10 @@ def main() -> None:
 
     all_rows: list[dict[str, Any]] = []
     for variant_name, kwargs in variants:
-        print(f"[{variant_name}] running {args.trials} trial(s) x {len(cases)} cases...", flush=True)
+        print(
+            f"[{variant_name}] running {args.trials} trial(s) x {len(cases)} cases...",
+            flush=True,
+        )
         trial_accs: list[float] = []
         trial_stales: list[float] = []
         trial_toks: list[float] = []
