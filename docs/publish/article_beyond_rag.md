@@ -112,7 +112,9 @@ I generated **100 deterministic synthetic cases** (`scripts/generate_dataset.py`
 | `A_full_history` | 79.0% `[70.0%, 85.8%]` | `p = 7.63e-5` (`D:18, A:1`) | **0.0%** | 85.0% | 343.17 *(291.98 / 51.19, p95 398.1)* | 2,937.23 ms *(4,292.85)* |
 | `B_vector_rag` | 82.0% `[73.3%, 88.3%]` | `p = 5.19e-4` (`D:15, B:1`) | **0.0%** | 87.0% | **309.66** *(249.14 / 60.52, p95 370.0)* | **2,905.45 ms** *(3,774.72)* |
 | `C_recency_rag` | 74.0% `[64.6%, 81.6%]` | `p = 2.98e-6` (`D:23, C:1`) | 3.0% | 85.0% | 319.84 *(258.67 / 61.17, p95 373.1)* | 2,917.82 ms *(3,465.61)* |
-| **`D_temporal_memory`** | **96.0% `[90.2%, 98.4%]`** | — | **0.0%** | **96.0%** | 3,072.50 *(2,116.42 / 956.08, p95 3,523.3)* | 26,403.90 ms *(31,571.49)* |
+| **`D_temporal_memory`** | **96.0% `[90.2%, 98.4%]`** | — | **0.0%** *(same as `A`/`B`)* | **96.0%** | 3,072.50 *(2,116.42 / 956.08, p95 3,523.3)* | 26,403.90 ms *(31,571.49)* |
+
+*(Note on stale-memory rate: `A_full_history` and `B_vector_rag` also recorded **`0.0%`** stale-memory endorsements on `full_100`; only `C_recency_rag` regressed to `3.0%`. ChronoMem's strongest demonstrated advantage is handling **cancelled appointments** and **unresolvable conflicts**, not reducing stale-memory errors relative to `A` or `B`.)*
 
 ### Per-Category Accuracy Breakdown (%)
 
@@ -126,12 +128,14 @@ I generated **100 deterministic synthetic cases** (`scripts/generate_dataset.py`
 | `contradictory_instructions` | 15 | 100.0% | 100.0% | 100.0% | **100.0%** |
 | `updated_requirements` | 15 | 100.0% | 100.0% | 100.0% | **100.0%** |
 
-**Cross-model slice (`matrix_v2`, `n = 14`, `gemini-3.8-flash` judge) — why generalization is NOT claimed:**
-- `gpt-6-luna`: `D` **12/14 (85.7%)** vs. `B` 11/14 (78.6%) — `D` led (`+7.1 pp`)
-- `gemini-3.8-flash`: `D` **9/14 (64.3%, 2 stale)** vs. `B` **12/14 (85.7%, 0 stale)** — `D` **trailed by `−21.4 pp`**
-- `Qwen3.5-4B-GGUF:UD-Q2_K_XL`: `D` **10/14 (71.4%, 1 stale)** vs. `B` **14/14 (100.0%, 0 stale)** — `D` **trailed by `−28.6 pp`**
+**Cross-model slice (`matrix_v2`, `n = 14`, `gemini-3.8-flash` judge) — *different code version from `full_100`*:**
+> **Version separation:** `matrix_v2` was executed **before** commit `8b3ba85` (which added canonical predicate normalization and deterministic explicit-update cues to `D_temporal_memory`), whereas `full_100` ran **after** `8b3ba85`. Therefore, the 14-case cross-model comparison below **cannot establish how the updated `D_temporal_memory` architecture performs on `gemini-3.8-flash` or `Qwen3.5-4B`**.
 
-Because `D` relies on structured JSON extraction at write time, weaker or differently-prompted extractors degraded accuracy *below* plain vector RAG.
+- `gpt-6-luna` (pre-`8b3ba85`): `D` **12/14 (85.7%)** vs. `B` 11/14 (78.6%) — `D` led (`+7.1 pp`)
+- `gemini-3.8-flash` (pre-`8b3ba85`): `D` **9/14 (64.3%, 2 stale)** vs. `B` **12/14 (85.7%, 0 stale)** — `D` **trailed by `−21.4 pp`**
+- `Qwen3.5-4B-GGUF:UD-Q2_K_XL` (pre-`8b3ba85`): `D` **10/14 (71.4%, 1 stale)** vs. `B` **14/14 (100.0%, 0 stale)** — `D` **trailed by `−28.6 pp`**
+
+On the pre-`8b3ba85` pipeline, weaker or differently-prompted extractors degraded accuracy *below* plain vector RAG. Re-running the updated `D` architecture across all three models remains future work.
 
 ---
 
@@ -139,9 +143,11 @@ Because `D` relies on structured JSON extraction at write time, weaker or differ
 
 Saved `full_100` JSON records **conflate** write-time ingestion ($W$, paid once per written turn — avg `6.43` LLM calls/case with `temporal_gate=None`) and read-time query ($Q$, paid once per user question) into a single `total_tokens` / `latency_ms` field; split fields arrived post-run in commit `bfecbaf`. Furthermore, `cost_usd == 0.0` across all `400/400` records (pricing env vars unset), so **no dollar figures are reported here**.
 
-Unamortized (`N = 1` read per history write), `D` uses **`9.92×` `B`'s mean tokens** (`8.95×` `A`, **`15.80×` `B`'s output tokens**: `956.08` vs. `60.52`) and **`9.09×` `B`'s mean latency** (`8.99×` `A`). Ordinary least squares over `t = len(history)` confirms linear per-turn write scaling in `D` (`1,092.02 + 308.01·t` tok; `9,366.04 + 2,649.74·t` ms) vs. flat read-time cost in `B` (`364.74 - 8.57·t` tok) and modest growth in `A` (`183.17 + 24.88·t` tok — extrapolating to crossover with unamortized `D` at `~116` turns).
+Unamortized (`N = 1` read per history write), `D` uses **`9.92×` `B`'s mean tokens** (`8.95×` `A`, **`15.80×` `B`'s output tokens**: `956.08` vs. `60.52`) and **`9.09×` `B`'s mean latency** (`8.99×` `A`). Ordinary least squares over `t = len(history)` shows linear per-turn write scaling in `D` (`1,092.02 + 308.01·t` tok; `9,366.04 + 2,649.74·t` ms) vs. flat read-time cost in `B` (`364.74 - 8.57·t` tok) and modest growth in `A` (`183.17 + 24.88·t` tok). Because unamortized `D` has both a higher intercept and a steeper per-turn slope than `A`, unamortized `D` does **not** become cheaper than `A` as history grows; reducing `D`'s cost requires amortizing write-time extraction across many reads or skipping non-factual turns via selective gating.
 
-### Amortization Break-Even Across $N$ Reads per Write Cycle
+### Estimated Latency & Token Decomposition (Amortization Across $N$ Reads per Write)
+
+> **Estimated decomposition:** Because `results/full_100` recorded **combined** `total_tokens` and `latency_ms` for `D`, the write/read split below is an **estimated decomposition** using `B_proxy` (`309.66` tok / `2,905.45` ms) as an assumed query-time baseline. It does **not** demonstrate that `D_temporal_memory` has identical measured query latency to `B_vector_rag`.
 
 Using $\text{Amortized}(N) = W / N + Q_{\text{est}}$ where $W = D_{\text{mean}} - Q_{\text{est}}$ (mean `D = 3,072.50` tok / `26,403.90` ms, avg `6.43` turns):
 
@@ -176,15 +182,15 @@ The 4 remaining `is_correct = False` cases:
 
 > **Verdict: *Partially Supported***
 
-- **Supported:** On `gpt-6-luna` (`n = 100`, `gemini-3.8-flash` judge), `D` reached **`96.0%` accuracy** (Wilson 95% CI `[90.2%, 98.4%]`), significantly beating `B` (`82.0%`, McNemar exact `p = 5.19×10⁻⁴`), `A` (`79.0%`, `p = 7.63×10⁻⁵`), and `C` (`74.0%`, `p = 2.98×10⁻⁶`), with **`0.0%` stale rate** (vs. `C` `3.0%`), **`100%` (`15/15`) historical retention**, **`90.0%` (`9/10`) unresolvable conflicts** (vs. `0–10%`), and **`86.7%` (`13/15`) cancelled appointments** (vs. `13.3–40.0%`).
-- **Not Supported:** (1) Unamortized **`9.92×` token** and **`9.09×` latency** overhead (`15.80×` `B` output tokens) fails "reasonable inference costs" on short `6.43`-turn histories; (2) cross-model robustness failed on the 14-case slice, where `D` trailed `B` on `gemini-3.8-flash` (`−21.4 pp`) and `Qwen3.5-4B` (`−28.6 pp`); and (3) `4/100` residual errors (including persistent `conflict-001`) plus `3` conflict false positives remain.
+- **Supported:** On `gpt-6-luna` (`n = 100`, `gemini-3.8-flash` judge), `D` reached **`96.0%` accuracy** (Wilson 95% CI `[90.2%, 98.4%]`), significantly beating `B` (`82.0%`, McNemar exact `p = 5.19×10⁻⁴`), `A` (`79.0%`, `p = 7.63×10⁻⁵`), and `C` (`74.0%`, `p = 2.98×10⁻⁶`), with **`100%` (`15/15`) historical retention** and its largest gains on **`unresolvable_conflict` (`90.0%` vs. `0–10%`)** and **`cancelled_appointments` (`86.7%` vs. `13.3–40.0%`)**. *(On stale-memory endorsements, `D`, `A`, and `B` all measured **`0.0%`**; only `C_recency_rag` regressed to `3.0%`.)*
+- **Not Supported:** (1) Unamortized **`9.92×` token** and **`9.09×` latency** overhead (`15.80×` `B` output tokens) fails "reasonable inference costs" on short `6.43`-turn histories; (2) the earlier 14-case `matrix_v2` slice (pre-`8b3ba85`) showed `D` trailing `B` on `gemini-3.8-flash` (`−21.4 pp`) and `Qwen3.5-4B` (`−28.6 pp`), so cross-model performance of the updated architecture remains unestablished; and (3) `4/100` residual errors (including persistent `conflict-001`) plus `3` conflict false positives remain.
 
 ---
 
 ## 8. Limitations (6) & Next Steps
 
-1. **Short histories (5–8 turns):** `eval_100.jsonl` averages `6.43` turns (`max = 8`, `57.9` chars/turn); `A` fits easily (`343` tok), hiding long-horizon saturation and where `D` beats `A` on tokens.
-2. **Single-generator 100-case benchmark (`gpt-6-luna` only):** Because `D` trailed `B` on Gemini and 4B local models in the 14-case slice, `96%` does not generalize across model families without multi-provider `eval_100` / `eval_500`.
+1. **Short histories (5–8 turns):** `eval_100.jsonl` averages `6.43` turns (`max = 8`, `57.9` chars/turn); `A` fits easily (`343` tok), hiding long-horizon context saturation.
+2. **Single-generator 100-case benchmark (`gpt-6-luna` only):** The 14-case cross-model slice (`matrix_v2`) ran **before** the `8b3ba85` predicate-normalization fix, so neither `matrix_v2` nor `full_100` establishes how the updated `D` architecture performs on `gemini-3.8-flash` or `Qwen3.5-4B`.
 3. **Single-judge 100-case benchmark (`gemini-3.8-flash` only, no human $\kappa$):** The 3×3 matrix measures LLM-vs-LLM agreement, not human-calibrated ground truth. A 20–30 item human-labeled audit is required next.
 4. **Synthetic templated dataset (single seed `42`):** One deterministic generator with 12 fixed distractors creates correlated template failures (`pref-002`/`pref-009`, `cancel-001`/`cancel-005`) and may overstate gains over real user phrasing.
 5. **Single-user, sequential writer assumption:** One isolated user per case with `reset()` between cases. Multi-agent concurrent writes, mixed sources, cross-session entity resolution, and out-of-order arrivals remain untested.

@@ -601,9 +601,9 @@ with tab_pareto:
         use_container_width=True,
     )
 
-    st.subheader("Write-Time Ingestion vs. Read-Time Query Inference Latency Breakdown")
-    read_phase = "Read-Time Query Inference (per query)"
-    write_phase = "Write-Time Ingestion Extraction (est., once per turn written)"
+    st.subheader("Estimated Latency Decomposition (Ingestion vs. Query)")
+    read_phase = "Query Baseline (measured for A/B/C; B-proxy est. for D)"
+    write_phase = "Ingestion Overhead (est. residual for D)"
     b_lat = (
         float(
             pareto_df.loc[pareto_df["architecture"] == "B_vector_rag", "avg_latency_ms"].iloc[0]
@@ -660,13 +660,12 @@ with tab_pareto:
     )
     st.altair_chart(lat_chart, use_container_width=True)
     st.info(
-        "**Write-time vs. read-time cost trade-off:** `D_temporal_memory` pays **write-time "
-        "ingestion extraction** tokens and latency once per turn written; that upfront cost "
-        "**amortizes across repeated read queries** (so in read-heavy workloads, steady-state "
-        "latency and token cost per query approach `B_vector_rag`). Note: `results/full_100` "
-        "logs **combined** `latency_ms` and `total_tokens` rather than separate ingestion/query "
-        "fields, so the split above is estimated against `B_vector_rag`'s read-time query "
-        "baseline."
+        "**Estimated latency decomposition:** `results/full_100` measured **combined** "
+        "`latency_ms` and `total_tokens` (ingestion + query) for `D_temporal_memory`. The split "
+        "above is an **estimated decomposition** using `B_vector_rag`'s single-call latency as a "
+        "query-time proxy — it does **not** demonstrate that `D` has identical measured query "
+        "latency to `B_vector_rag`. In practice, upfront write-time extraction amortizes across "
+        "repeated reads, which would require split telemetry to measure directly."
     )
 
 with tab_matrix:

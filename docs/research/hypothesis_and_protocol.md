@@ -106,8 +106,8 @@ Explicit temporal validity and conflict detection (Architecture D) can reduce st
 ---
 
 ## Benchmark Limitations (6)
-1. **Short histories (5–8 turns, mean `6.43`, `57.9` chars/turn):** `A` easily fits in context (`343` tok), hiding long-horizon saturation and `D` vs. `A` token crossover.
-2. **Single-generator `full_100` (`gpt-6-luna` only):** Does not generalize across model families given `D` trailed `B` on Gemini and 4B local in `matrix_v2`.
+1. **Short histories (5–8 turns, mean `6.43`, `57.9` chars/turn):** `A` easily fits in context (`343` tok), hiding long-horizon context saturation.
+2. **Single-generator `full_100` (`gpt-6-luna` only) & version gap:** The 14-case `matrix_v2` slice predates commit `8b3ba85` (predicate normalization + explicit update cues), so it cannot establish how the updated `D` architecture performs on `gemini-3.8-flash` or `Qwen3.5-4B`.
 3. **Single-judge `full_100` (`gemini-3.8-flash` only, no human $\kappa$):** LLM-vs-LLM agreement only; a 20–30 item human-labeled calibration slice is still needed.
 4. **Synthetic templated dataset (single seed `42`):** Fixed pool of 12 distractors causes correlated template failures (`pref-002`/`pref-009`, `cancel-001`/`cancel-005`) and may overstate gains on messy real chats.
 5. **Single-user sequential writer assumption:** One isolated user per case (`reset()` between cases); concurrent multi-agent writers, mixed provenance, and out-of-order arrivals are untested.

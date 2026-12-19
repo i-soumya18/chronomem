@@ -277,13 +277,13 @@ Using $\text{Amortized Cost}(N) = \dfrac{W}{N} + Q$ where $W = D_{\text{mean}} -
 | `500` tok (worst-case Q) | `2,572.50` (`400.1`/turn) | `3,072.5` (`9.92× B`) | `1,014.5` (`3.28× B`) | `757.2` (`2.45× B`) | `628.6` (`2.03× B`) | `551.5` (`1.78× B`) |
 | **Latency (`B_proxy = 2,905.45` ms)** | `23,498.45` (`3,654.5`/turn) | `26,403.9` (`9.09× B`) | `7,605.1` (`2.62× B`) | `5,255.3` (`1.81× B`) | `4,080.4` (`1.40× B`) | `3,375.4` (`1.16× B`) |
 
-- **Key Economics Takeaway:** Under **1 write → 1 query** (`N=1`), `D` pays a `~9–10×` penalty. Under **read-heavy memory reuse** (`N = 20–50` queries per write cycle), amortized token and latency overhead drops to **`1.16×–1.45×` of `B_vector_rag`** — *before* applying a fast local gate classifier (`TemporalGate`) to skip non-factual turns, and before accounting for growing history length in `A_full_history` (extrapolating `A`'s `24.88` tok/turn slope, even unamortized `D` equals `A` at **`~116` turns**).
+- **Key Economics Takeaway:** Under **1 write → 1 query** (`N=1`), `D` pays a `~9–10×` penalty. Under **read-heavy memory reuse** (`N = 20–50` queries per write cycle), *modeled* amortized token and latency overhead drops to **`1.16×–1.45×` of `B_vector_rag`** (using `B_proxy` as an assumed read-time baseline — **not** a measured demonstration that `D`'s query latency equals `B`'s), before applying a fast local gate classifier (`TemporalGate`) to skip non-factual turns. Because unamortized `D` has both a higher intercept and steeper per-turn slope than `A_full_history`, unamortized `D` does not cross below `A` as history grows.
 
 ---
 
 ## 5. Benchmark Limitations Checklist
 
-1. **Short conversation histories (5–8 turns):** `eval_100.jsonl` averages only `6.43` turns/case (`max = 8`, `57.9` chars/turn). Every baseline easily fits the entire history in a single context window (`A` mean `343` tok), preventing evaluation of long-horizon retrieval degradation, context-window saturation, or where `D` outperforms `A` on token cost.
+1. **Short conversation histories (5–8 turns):** `eval_100.jsonl` averages only `6.43` turns/case (`max = 8`, `57.9` chars/turn). Every baseline easily fits the entire history in a single context window (`A` mean `343` tok), preventing evaluation of long-horizon retrieval degradation and context-window saturation.
 2. **Single-generator 100-case benchmark (`gpt-6-luna` only):** Only `openai` (`gpt-6-luna`) completed all 100 cases. Because `D` trailed `B_vector_rag` on `gemini-3.8-flash` and `Qwen3.5-4B` in the 14-case slice, `96%` accuracy on `full_100` does **not** generalize across model families without running `full_100` (or `eval_500`) on Gemini and local models.
 3. **Single-judge 100-case benchmark (`gemini-3.8-flash` only, no human $\kappa$):** Although `gemini` and `openai` agreed on `97.6%` ($\kappa = 0.929$) of `is_correct` verdicts in the 14-case slice, `full_100` relies on a single LLM judge with zero human-labeled calibration slice.
 4. **Synthetic templated dataset (single seed `42`):** All 100 cases come from one deterministic generator (`SEED=42`) using recurring phrasing templates and a fixed pool of 12 distractors (`_DISTRACTORS` in [generate_dataset.py:20-33](../../scripts/generate_dataset.py#L20-L33)). As shown by `pref-002` vs. `pref-009` and `cancel-001` vs. `cancel-005`, template artifacts drive correlated failures and may overstate gains over real conversational messiness.
@@ -304,7 +304,7 @@ Using $\text{Amortized Cost}(N) = \dfrac{W}{N} + Q$ where $W = D_{\text{mean}} -
   - `B_vector_rag`: `82/100 (82.0%, CI [73.3%, 88.3%])` — paired exact McNemar: `D_only=15, B_only=1, p = 5.19 × 10⁻⁴`
   - `A_full_history`: `79/100 (79.0%, CI [70.0%, 85.8%])` — paired exact McNemar: `D_only=18, A_only=1, p = 7.63 × 10⁻⁵`
   - `C_recency_rag`: `74/100 (74.0%, CI [64.6%, 81.6%])` — paired exact McNemar: `D_only=23, C_only=1, p = 2.98 × 10⁻⁶`
-- **Stale-memory elimination:** `D` achieved **`0/100 (0.0%)`** stale endorsement (`C_recency_rag` regressed to `3/100 = 3.0%` on `reloc-004`, `reloc-005`, `reloc-014`; `A` and `B` were also `0/100` on these short histories).
+- **Stale-memory rate:** `D`, `A_full_history`, and `B_vector_rag` all achieved **`0/100 (0.0%)`** measured stale endorsements (only `C_recency_rag` regressed to `3/100 = 3.0%` on `reloc-004`, `reloc-005`, `reloc-014`). Thus, `D`'s demonstrated gain is **not** stale-memory reduction over `A`/`B`, but handling cancellations and unresolvable conflicts.
 - **Historical retention:** `D` scored **`15/15 (100%)`** on `historical_retrieval` (matching `B`/`C` `15/15` and edging `A` `14/15`).
 - **Unresolvable conflicts & cancellations (the core gain):**
   - `unresolvable_conflict`: `D` **`9/10`** vs. `A` `0/10`, `B` `1/10`, `C` `1/10`.
@@ -313,11 +313,12 @@ Using $\text{Amortized Cost}(N) = \dfrac{W}{N} + Q$ where $W = D_{\text{mean}} -
 
 #### What Failed / Prevented "Fully Supported"
 - **Unamortized cost & latency failed "reasonable inference costs" on short histories:** `D` used **`3,072.50` mean total tokens (`9.92×` `B`, `8.95×` `A`, `15.80×` `B` output tokens)** and **`26,403.90` ms mean latency (`9.09×` `B`, `8.99×` `A`)** when unamortized (`N=1` query per write) with no turn-gating.
-- **Cross-model robustness failed on the 14-case slice (`matrix_v2`, `gemini-3.8-flash` judge):**
-  - `openai` (`gpt-6-luna`): `D` **`12/14 (85.7%)`** vs. `B` `11/14 (78.6%)` (`D` led)
-  - `gemini` (`gemini-3.8-flash`): `D` **`9/14 (64.3%, 2 stale)`** vs. `B` **`12/14 (85.7%, 0 stale)`** (`D` **trailed by −21.4 pp**)
-  - `local` (`Qwen3.5-4B-GGUF:UD-Q2_K_XL`): `D` **`10/14 (71.4%, 1 stale)`** vs. `B` **`14/14 (100.0%, 0 stale)`** (`D` **trailed by −28.6 pp**)
-  - Because `D` depends on structured JSON extraction quality at write time, weaker or differently-prompted extractors degraded accuracy *below* plain vector RAG.
+- **Cross-model slice (`matrix_v2`, `n = 14`, `gemini-3.8-flash` judge) — *pre-`8b3ba85` code version*:**
+  - `matrix_v2` ran **before** commit `8b3ba85` (predicate normalization + explicit update cues), whereas `full_100` ran **after** `8b3ba85`; therefore this slice **cannot establish** how the updated `D` architecture performs across all three models.
+  - `openai` (`gpt-6-luna`, pre-`8b3ba85`): `D` **`12/14 (85.7%)`** vs. `B` `11/14 (78.6%)` (`D` led)
+  - `gemini` (`gemini-3.8-flash`, pre-`8b3ba85`): `D` **`9/14 (64.3%, 2 stale)`** vs. `B` **`12/14 (85.7%, 0 stale)`** (`D` **trailed by −21.4 pp**)
+  - `local` (`Qwen3.5-4B-GGUF:UD-Q2_K_XL`, pre-`8b3ba85`): `D` **`10/14 (71.4%, 1 stale)`** vs. `B` **`14/14 (100.0%, 0 stale)`** (`D` **trailed by −28.6 pp**)
+  - On the pre-`8b3ba85` pipeline, weaker or differently-prompted extractors degraded accuracy *below* plain vector RAG.
 - **Residual failure modes in `full_100`:** `D` still missed `4/100` cases (`pref-009`, `cancel-001`, `cancel-005`, `conflict-001`) and produced `3` false-positive conflict flags (`pref-009`, `req-010`, `contra-010`), including a persistent same-day contradiction failure (`conflict-001`).
 
-> **Bottom Line for Publication:** Frame ChronoMem honestly as **Partially Supported** — explicit temporal validity and conflict detection deliver statistically significant accuracy gains (`+14 pp` vs. Vector RAG, `p < 0.001`) concentrated on cancellations (`13/15` vs. `6/15`) and unresolvable conflicts (`9/10` vs. `1/10`) with zero stale endorsements, *at the cost of* `9.9×` unamortized tokens / `9.1×` latency (amortizing toward `1.18×–1.45×` at `20–50` reads/write) and strong dependence on extractor model reliability.
+> **Bottom Line for Publication:** Frame ChronoMem honestly as **Partially Supported** — explicit temporal validity and conflict detection deliver statistically significant accuracy gains (`+14 pp` vs. Vector RAG, `p < 0.001`) concentrated on cancellations (`13/15` vs. `6/15`) and unresolvable conflicts (`9/10` vs. `1/10`), while `A`, `B`, and `D` all measured `0.0%` stale endorsements — *at the cost of* `9.9×` unamortized tokens / `9.1×` latency (estimated amortization toward `1.18×–1.45×` at `20–50` reads/write under a `B_proxy` assumption) and an unverified updated-version cross-model gap (`matrix_v2` predates `8b3ba85`).
