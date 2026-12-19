@@ -254,8 +254,17 @@ with tab_cat:
         alt.Chart(cat_df)
         .mark_rect(cornerRadius=4)
         .encode(
-            x=alt.X("arch_label:N", title="Architecture", sort=list(ARCH_LABELS.values())),
-            y=alt.Y("category:N", title="Category"),
+            x=alt.X(
+                "arch_label:N",
+                title="Architecture",
+                sort=list(ARCH_LABELS.values()),
+                axis=alt.Axis(labelAngle=0, labelLimit=200),
+            ),
+            y=alt.Y(
+                "category:N",
+                title="Category",
+                axis=alt.Axis(labelLimit=260),
+            ),
             color=alt.Color(
                 "pct:Q",
                 title="Accuracy (%)",
@@ -263,7 +272,7 @@ with tab_cat:
             ),
             tooltip=["category:N", "arch_label:N", "pct:Q", "n:Q"],
         )
-        .properties(height=360)
+        .properties(height=380)
     )
     text = (
         alt.Chart(cat_df)
@@ -283,12 +292,20 @@ with tab_pareto:
     pareto_df["acc_pct"] = (pareto_df["answer_accuracy"] * 100).round(1)
     pareto_df["avg_lat_s"] = (pareto_df["avg_latency_ms"] / 1000.0).round(2)
 
+    pareto_df["label_dy"] = pareto_df["architecture"].map(
+        {
+            "A_full_history": -18,
+            "B_vector_rag": -28,
+            "C_recency_rag": 24,
+            "D_temporal_memory": -24,
+        }
+    )
     scatter = (
         alt.Chart(pareto_df)
         .mark_circle(opacity=0.88)
         .encode(
             x=alt.X("avg_tokens:Q", title="Avg Total Tokens per Case (Ingestion + Query)"),
-            y=alt.Y("acc_pct:Q", title="Answer Accuracy (%)", scale=alt.Scale(domain=[0, 105])),
+            y=alt.Y("acc_pct:Q", title="Answer Accuracy (%)", scale=alt.Scale(domain=[60, 106])),
             size=alt.Size(
                 "avg_lat_s:Q",
                 title="Avg Latency (s)",
@@ -301,8 +318,13 @@ with tab_pareto:
     )
     labels = (
         alt.Chart(pareto_df)
-        .mark_text(dy=-16, fontSize=12, fontWeight="bold")
-        .encode(x="avg_tokens:Q", y="acc_pct:Q", text="label:N")
+        .mark_text(fontSize=12, fontWeight="bold", align="left", dx=14, dy=-4)
+        .encode(
+            x="avg_tokens:Q",
+            y="acc_pct:Q",
+            text="label:N",
+            color=alt.Color("label:N", legend=None),
+        )
     )
     st.altair_chart(scatter + labels, use_container_width=True)
     st.info(
