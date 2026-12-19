@@ -1,0 +1,85 @@
+# ============================================================
+# Python / Build
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+dist/
+build/
+
+# ============================================================
+# Secrets, API keys, credentials & environment files
+# ============================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.keystore
+credentials.json
+client_secret*.json
+service-account*.json
+service_account*.json
+*gcp*.json
+*vertex*.json
+*token*.json
+.secrets/
+secrets/
+.npmrc
+.pypirc
+.netrc
+id_rsa*
+id_ed25519*
+body.json
+
+# ============================================================
+# Personal notes, schedules & private data
+# ============================================================
+docs/research/weekend_schedule.md
+*personal*
+*private*
+*journal*
+*diary*
+*.local.md
+notes/private/
+
+# ============================================================
+# Local databases, caches & vector stores
+# ============================================================
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/chroma/
+*.sqlite
+*.sqlite3
+<db_path>
+
+# ============================================================
+# Benchmark outputs (keep folder via .gitkeep)
+# ============================================================
+results/*
+!results/.gitkeep
+
+# ============================================================
+# Testing / tooling
+# ============================================================
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+# OS / editors / logs
+# ============================================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "chronomem"
+version = "0.1.0"
+description = "Time-Aware Memory for AI Agents — reproducible benchmark comparing full history, vector RAG, recency-weighted RAG, and temporal memory with conflict detection."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Somu" }]
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "python-dotenv>=1.0.1",
+    "pandas>=2.2.0",
+]
+
+[project.optional-dependencies]
+gemini = [
+    "google-genai>=3.8.0",
+]
+openai = [
+    "openai>=1.40.0",
+]
+memory = [
+    "chromadb>=0.5.5",
+    "sentence-transformers>=3.0.0",
+]
+agent = [
+    "langgraph>=0.2.0",
+]
+dashboard = [
+    "streamlit>=1.37.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+]
+all = [
+    "chronomem[gemini,openai,memory,agent,dashboard,dev]",
+]
+
+[project.scripts]
+chronomem-bench = "chronomem.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chronomem"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
