@@ -48,6 +48,22 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Override CHRONOMEM_LLM_MODEL from .env.",
     )
     parser.add_argument(
+        "--use-judge",
+        action="store_true",
+        help="Score answers with LLMJudge to separate stale endorsement from contrastive mention.",
+    )
+    parser.add_argument(
+        "--judge-provider",
+        choices=["gemini", "openai", "local", "mock"],
+        default=None,
+        help="Optional separate LLM provider for --use-judge.",
+    )
+    parser.add_argument(
+        "--judge-model",
+        default=None,
+        help="Optional model override for --use-judge.",
+    )
+    parser.add_argument(
         "--no-save",
         action="store_true",
         help="Do not write JSON results to results/.",
@@ -72,6 +88,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         archs,
         settings,
         provider_override=provider_override,
+        use_judge=args.use_judge,
+        judge_provider_override=args.judge_provider,
+        judge_model_override=args.judge_model,
         save_outputs=not args.no_save,
     )
     summary = summarize_results(records)

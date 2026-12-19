@@ -103,3 +103,7 @@ class EvalResultRecord(BaseModel):
     total_tokens: int
     latency_ms: float
     cost_usd: float
+    judge_used: bool = False
+    judge_parse_failed: bool = False
+    judge_reasoning: str = ""
+    judge_tokens: int = 0

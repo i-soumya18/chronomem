@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
+from chronomem.evaluation.judge import LLMJudge
 from chronomem.schemas import EvalCase, EvalResultRecord, MemoryPrediction
 
 
@@ -30,10 +31,34 @@ def score_case(
     architecture: str,
     provider: str,
     model: str,
+    judge: LLMJudge | None = None,
 ) -> EvalResultRecord:
-    is_correct = score_answer_accuracy(case, prediction.answer)
-    used_stale = detect_stale_memory_usage(case, prediction.answer)
-    conflict_correct = prediction.detected_conflict == case.has_conflict
+    judge_used = False
+    judge_parse_failed = False
+    judge_reasoning = ""
+    judge_tokens = 0
+
+    if judge is not None:
+        verdict = judge.grade(case, prediction.answer)
+        judge_tokens = verdict.judge_tokens
+        if not verdict.parse_failed:
+            is_correct = verdict.answer_correct
+            used_stale = verdict.endorsed_stale_memory
+            detected_conflict = prediction.detected_conflict or verdict.detected_conflict
+            judge_used = True
+            judge_reasoning = verdict.reasoning
+        else:
+            is_correct = score_answer_accuracy(case, prediction.answer)
+            used_stale = detect_stale_memory_usage(case, prediction.answer)
+            detected_conflict = prediction.detected_conflict
+            judge_parse_failed = True
+            judge_reasoning = verdict.reasoning
+    else:
+        is_correct = score_answer_accuracy(case, prediction.answer)
+        used_stale = detect_stale_memory_usage(case, prediction.answer)
+        detected_conflict = prediction.detected_conflict
+
+    conflict_correct = detected_conflict == case.has_conflict
     return EvalResultRecord(
         case_id=case.case_id,
         category=case.category,
@@ -46,7 +71,7 @@ def score_case(
         is_correct=is_correct,
         used_stale_memory=used_stale,
         expected_conflict=case.has_conflict,
-        detected_conflict=prediction.detected_conflict,
+        detected_conflict=detected_conflict,
         conflict_correct=conflict_correct,
         needs_recheck=prediction.needs_recheck,
         input_tokens=prediction.input_tokens,
@@ -54,6 +79,10 @@ def score_case(
         total_tokens=prediction.total_tokens,
         latency_ms=prediction.latency_ms,
         cost_usd=prediction.cost_usd,
+        judge_used=judge_used,
+        judge_parse_failed=judge_parse_failed,
+        judge_reasoning=judge_reasoning,
+        judge_tokens=judge_tokens,
     )
 
 

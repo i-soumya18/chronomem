@@ -9,6 +9,7 @@ from pathlib import Path
 
 from chronomem.architectures import build_architecture
 from chronomem.config import LLMProviderName, Settings
+from chronomem.evaluation.judge import LLMJudge
 from chronomem.evaluation.metrics import score_case, summarize_results
 from chronomem.llm import create_llm_provider
 from chronomem.schemas import ArchitectureID, EvalCase, EvalResultRecord
@@ -35,10 +36,26 @@ def run_benchmark(
     settings: Settings,
     *,
     provider_override: LLMProviderName | None = None,
+    use_judge: bool = False,
+    judge_provider_override: LLMProviderName | None = None,
+    judge_model_override: str | None = None,
     save_outputs: bool = True,
 ) -> tuple[list[EvalResultRecord], Path | None]:
     """Execute identical test cases across selected architectures with one shared LLM."""
     llm = create_llm_provider(settings, provider_override=provider_override)
+    judge: LLMJudge | None = None
+    if use_judge:
+        judge_settings = (
+            settings.model_copy(update={"llm_model": judge_model_override})
+            if judge_model_override
+            else settings
+        )
+        judge_llm = create_llm_provider(
+            judge_settings,
+            provider_override=judge_provider_override or provider_override,
+        )
+        judge = LLMJudge(judge_llm)
+
     records: list[EvalResultRecord] = []
 
     for arch_id in architectures:
@@ -54,6 +71,7 @@ def run_benchmark(
                     architecture=arch_id,
                     provider=llm.provider_name,
                     model=llm.model_name,
+                    judge=judge,
                 )
             )
 
