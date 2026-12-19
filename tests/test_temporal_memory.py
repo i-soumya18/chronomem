@@ -288,3 +288,55 @@ def test_cancellation_and_malformed_json_telemetry() -> None:
     )
     assert pred.metadata["extraction_parse_failures"] == 1
     assert pred.detected_conflict is False
+
+
+def test_predicate_normalization_and_update_cue_fix_pref_002() -> None:
+    """Regression test for pref-002: predicate drift + missed is_explicit_update flag."""
+    llm = ScriptedLLM(
+        {
+            "preferred editor theme is light mode": json.dumps(
+                [{"predicate": "preferred_editor_theme", "value": "light mode"}]
+            ),
+            "switched my editor theme to dark mode": json.dumps(
+                [
+                    {
+                        "predicate": "editor_theme_preference",
+                        "value": "dark mode",
+                        "is_explicit_update": False,  # intentionally missed by extractor
+                    }
+                ]
+            ),
+        },
+        final_reply="You prefer dark mode.",
+    )
+    arch, sql = _make_arch(llm)
+    arch.reset()
+    arch.ingest(
+        [
+            ConversationTurn(
+                turn_id="t1",
+                timestamp=datetime(2026, 1, 7, tzinfo=UTC),
+                content="My preferred editor theme is light mode.",
+            ),
+            ConversationTurn(
+                turn_id="t2",
+                timestamp=datetime(2026, 9, 4, tzinfo=UTC),
+                content="Actually I switched my editor theme to dark mode now.",
+            ),
+        ]
+    )
+
+    active = sql.query_facts(predicate="editor_theme", statuses=("active",))
+    superseded = sql.query_facts(predicate="editor_theme", statuses=("superseded",))
+    conflicted = sql.query_facts(predicate="editor_theme", statuses=("conflicted",))
+
+    assert [f.value for f in active] == ["dark mode"]
+    assert [f.value for f in superseded] == ["light mode"]
+    assert conflicted == []
+
+    pred = arch.answer(
+        "Which editor theme do I prefer now?",
+        query_timestamp=datetime(2026, 12, 10, tzinfo=UTC),
+    )
+    assert pred.detected_conflict is False
+    assert pred.metadata["validity_state"] == "yes"

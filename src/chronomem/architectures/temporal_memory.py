@@ -92,9 +92,31 @@ def _parse_json_array(raw_text: str) -> list[dict[str, Any]] | None:
             return None
 
 
+_UPDATE_CUES = re.compile(
+    r"\b("
+    r"actually|switched|moved to|returned to|changed|updated|overriding|override|"
+    r"replaced|instead of|no longer|from .+ to|now\b"
+    r")\b",
+    re.IGNORECASE,
+)
+
+_PREDICATE_PREFIXES = ("preferred_", "current_", "favorite_", "favourite_", "active_")
+_PREDICATE_SUFFIXES = ("_preference", "_setting", "_rule", "_value")
+
+
 def _normalize_predicate(predicate: str) -> str:
     cleaned = re.sub(r"[^a-z0-9]+", "_", predicate.strip().lower()).strip("_")
+    for prefix in _PREDICATE_PREFIXES:
+        if cleaned.startswith(prefix) and len(cleaned) > len(prefix):
+            cleaned = cleaned[len(prefix) :]
+    for suffix in _PREDICATE_SUFFIXES:
+        if cleaned.endswith(suffix) and len(cleaned) > len(suffix):
+            cleaned = cleaned[: -len(suffix)]
     return cleaned or "fact"
+
+
+def _has_update_cue(text: str) -> bool:
+    return bool(_UPDATE_CUES.search(text))
 
 
 def _normalize_value(value: str) -> str:
@@ -274,7 +296,7 @@ class TemporalMemoryArchitecture(MemoryArchitecture):
 
         differing = [p for p in existing if _normalize_value(p.value) != new_norm]
         if differing:
-            if is_explicit_update:
+            if is_explicit_update or _has_update_cue(fact.raw_text):
                 # Clear supersession: close out old active/conflicted values.
                 for prev in differing:
                     store.mark_status(prev.fact_id, "superseded", valid_until=fact.observed_at)
