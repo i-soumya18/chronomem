@@ -99,7 +99,7 @@ def score_case(
 
 
 def summarize_results(records: list[EvalResultRecord]) -> pd.DataFrame:
-    """Aggregate per-architecture summary metrics matching the sprint plan."""
+    """Aggregate per-architecture summary metrics across benchmark records."""
     if not records:
         return pd.DataFrame()
     df = pd.DataFrame([r.model_dump() for r in records])

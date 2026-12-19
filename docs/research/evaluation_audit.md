@@ -1,7 +1,7 @@
 # ChronoMem Pre-Publication Evaluation Audit
 
 - **Audit Date:** 2026-12-19
-- **Auditor Scope:** Stage 1A — Programmatic verification of configs, 3×3 judge-matrix selection, failure forensics, write-time vs. read-time cost amortization, limitations, and hypothesis verdict.
+- **Scope:** Programmatic verification of configs, 3×3 judge-matrix selection, failure forensics, write-time vs. read-time cost amortization, limitations, and hypothesis verdict.
 - **Primary Audited Artifacts:**
   - Datasets: [eval_100.jsonl](../../data/eval_100.jsonl), [eval_slice_14.jsonl](../../data/eval_slice_14.jsonl)
   - Full 100-case run (single generator, cross-family judge): [matrix_v2_judged_by_gemini.json](../../results/full_100/matrix_v2_judged_by_gemini.json), [matrix_v2_summary.csv](../../results/full_100/matrix_v2_summary.csv)

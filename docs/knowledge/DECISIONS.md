@@ -3,7 +3,7 @@
 ## ADR-001: Unified Multi-Backend LLM Abstraction
 - **Date:** 2026-12-19
 - **Status:** Accepted
-- **Context:** The sprint may run on Gemini API / Vertex AI, OpenAI API, or a local Unsloth model hosted on the Windows machine. Benchmarks require holding the LLM identical across architectures A, B, C, and D.
+- **Context:** Experiments need to run interchangeably on Gemini API / Vertex AI, OpenAI API, or a local OpenAI-compatible model server (e.g., Unsloth / vLLM / Ollama). Benchmarks require holding the LLM identical across architectures A, B, C, and D.
 - **Decision:** Define a minimal `LLMProvider` protocol returning standardized `LLMResponse` (text, token counts, latency). Provide lazy-imported adapters for:
   - `gemini` (`google-genai` >= 3.8.0 Interactions API, API-key or Vertex AI mode)
   - `openai` (`openai` >= 1.40.0 Chat Completions API)
@@ -16,4 +16,4 @@
 - **Status:** Accepted
 - **Context:** Dense vector similarity cannot encode validity intervals (`valid_from`, `valid_until`), temporary vs. permanent flags, or supersession chains.
 - **Decision:** Keep structured temporal state in `SQLiteTemporalStore` (zero external dependencies via stdlib `sqlite3`) and keep `ChromaVectorStore` (`all-MiniLM-L6-v2`) lazy-loaded behind the `.[memory]` extra.
-- **Consequences:** Core repo and tests run instantaneously without heavy ML downloads; vector RAG installs cleanly when ready for Saturday's baseline phase.
+- **Consequences:** Core repo and tests run instantaneously without heavy ML downloads; vector RAG installs cleanly via the optional `.[memory]` extra.
