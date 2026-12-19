@@ -26,6 +26,9 @@ openai = [
 ]
 memory = [
     "chromadb>=0.5.5",
+    "tokenizers<1.0",
+]
+embeddings-hf = [
     "sentence-transformers>=3.0.0",
 ]
 agent = [
