@@ -60,19 +60,26 @@ def run_benchmark(
 
     for arch_id in architectures:
         arch = build_architecture(arch_id, llm, settings)
-        for case in cases:
+        print(f"[{arch_id}] starting {len(cases)} cases...", flush=True)
+        for idx, case in enumerate(cases, start=1):
             arch.reset()
             arch.ingest(case.history)
             prediction = arch.answer(case.question, query_timestamp=case.query_timestamp)
-            records.append(
-                score_case(
-                    case,
-                    prediction,
-                    architecture=arch_id,
-                    provider=llm.provider_name,
-                    model=llm.model_name,
-                    judge=judge,
-                )
+            rec = score_case(
+                case,
+                prediction,
+                architecture=arch_id,
+                provider=llm.provider_name,
+                model=llm.model_name,
+                judge=judge,
+            )
+            records.append(rec)
+            print(
+                f"  [{arch_id}] {idx}/{len(cases)} {case.case_id} "
+                f"ok={rec.is_correct} stale={rec.used_stale_memory} "
+                f"tok={rec.total_tokens} lat={rec.latency_ms:.0f}ms "
+                f"judge_ok={rec.judge_used}",
+                flush=True,
             )
 
     out_path: Path | None = None
